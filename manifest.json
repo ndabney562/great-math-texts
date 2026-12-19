@@ -1,0 +1,9 @@
+{
+  "target": "github_pages",
+  "type": "web_app_deploy_bundle",
+  "project": "great-math-texts",
+  "github_repo": "ndabney562/great-math-texts",
+  "pages_url": "https://ndabney562.github.io/great-math-texts/",
+  "created": "2026-12-19",
+  "notes": "Self-contained GitHub Pages bundle with index.html, .github/workflows/pages.yml, README.md, and deploy.sh."
+}

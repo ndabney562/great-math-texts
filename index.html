@@ -1,0 +1,2078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The 10 Great Mathematical Texts — Interactive Learning Studio</title>
+  <meta name="description" content="Interactive 4-arc mathematical learning studio covering the 10 most influential mathematical texts of all time, with 10 live simulators, history, worked examples, and mastery puzzles.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232e4be6'/%3E%3Ctext x='32' y='44' font-size='38' font-family='Georgia,serif' font-weight='bold' text-anchor='middle' fill='white'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap');
+
+    :root {
+      --paper-bg: #faf8f4;
+      --paper-card: #ffffff;
+      --paper-border: #e7e1d6;
+      --grid-dot: rgba(24, 24, 27, 0.065);
+    }
+    .dark {
+      --paper-bg: #0b0e14;
+      --paper-card: #121722;
+      --paper-border: #1e2636;
+      --grid-dot: rgba(226, 232, 240, 0.06);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--paper-bg);
+    }
+    .font-editorial {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+    .font-mono-math {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    .math-grid-bg {
+      background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    .canvas-stage {
+      touch-action: none;
+      user-select: none;
+    }
+
+    /* Refined custom range sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: #e2dfd7;
+      outline: none;
+    }
+    .dark input[type="range"] {
+      background: #253047;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #2e4be6;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(46, 75, 230, 0.35);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    .dark input[type="range"]::-webkit-slider-thumb {
+      background: #818cf8;
+      border-color: #0b0e14;
+      box-shadow: 0 2px 8px rgba(129, 140, 248, 0.45);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #2e4be6;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(46, 75, 230, 0.35);
+      cursor: pointer;
+    }
+
+    .fade-in {
+      animation: fadeSlide 0.22s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="text-stone-900 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col antialiased">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 border-b border-stone-200/80 dark:border-slate-800/90 bg-[#faf8f4]/85 dark:bg-[#0b0e14]/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="btn-mobile-menu" type="button" aria-label="Toggle curriculum menu"
+          class="lg:hidden p-2 rounded-xl text-stone-600 hover:bg-stone-200/60 dark:text-slate-300 dark:hover:bg-slate-800 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-700 text-white flex items-center justify-center font-editorial font-bold text-xl shrink-0 shadow-sm ring-1 ring-indigo-500/30">
+          &Sigma;
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-editorial text-lg sm:text-xl font-bold tracking-tight leading-none truncate">Great Mathematical Texts</h1>
+          <p class="text-[11px] text-stone-500 dark:text-slate-400 truncate mt-0.5">Interactive 4-Arc Studio &middot; Algebra &amp; Calculus Track</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div class="hidden sm:flex items-center gap-2.5 bg-white dark:bg-[#121722] border border-stone-200/80 dark:border-slate-800 px-3 py-1.5 rounded-full shadow-2xs">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400">Mastery</span>
+          <div class="w-24 h-1.5 bg-stone-200 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="top-progress-bar" class="h-full bg-gradient-to-r from-indigo-600 to-emerald-500 transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <span id="top-progress-text" class="text-xs font-bold tabular-nums text-indigo-700 dark:text-indigo-300">0/10</span>
+        </div>
+
+        <button id="btn-map-modal" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border border-stone-200 bg-white hover:bg-stone-100 dark:bg-[#121722] dark:border-slate-800 dark:hover:bg-slate-800 transition-colors shadow-2xs">
+          <svg class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+          </svg>
+          <span>4-Arc Map</span>
+        </button>
+
+        <button id="btn-theme" type="button" aria-label="Toggle dark mode"
+          class="p-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-100 dark:bg-[#121722] dark:border-slate-800 dark:hover:bg-slate-800 transition-colors shadow-2xs">
+          <svg id="icon-sun" class="w-4 h-4 text-amber-400 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4 text-stone-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 max-w-7xl w-full mx-auto flex relative">
+    <!-- Mobile Backdrop -->
+    <div id="mobile-backdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+    <!-- Sidebar Curriculum -->
+    <aside id="sidebar"
+      class="fixed lg:sticky top-16 left-0 z-40 lg:z-10 w-72 h-[calc(100vh-4rem)] overflow-y-auto border-r border-stone-200/80 dark:border-slate-800/90 bg-[#f6f3ec] dark:bg-[#0e121b] p-4 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
+      <div class="flex items-center justify-between mb-3 lg:hidden">
+        <span class="text-xs font-bold uppercase tracking-wider text-stone-400">Curriculum</span>
+        <button id="btn-close-sidebar" type="button" class="p-1 text-lg text-stone-500 hover:text-stone-900 dark:hover:text-white">&times;</button>
+      </div>
+      <div id="sidebar-nav" class="space-y-5"></div>
+      <div class="mt-6 pt-4 border-t border-stone-200/80 dark:border-slate-800">
+        <button id="btn-reset-progress" type="button"
+          class="w-full py-2 px-3 text-xs font-medium text-stone-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 rounded-xl hover:bg-stone-200/60 dark:hover:bg-slate-800/70 transition-colors text-left">
+          Reset Mastery Progress
+        </button>
+      </div>
+    </aside>
+
+    <!-- Lesson Content Area -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 space-y-6">
+      <!-- Editorial Lesson Header Card -->
+      <section class="relative overflow-hidden bg-white dark:bg-[#121722] rounded-3xl border border-stone-200/90 dark:border-slate-800 p-6 sm:p-7 shadow-sm math-grid-bg">
+        <div id="lesson-roman-watermark" aria-hidden="true"
+          class="pointer-events-none select-none font-editorial italic font-bold text-7xl sm:text-8xl text-stone-900/[0.045] dark:text-white/[0.04] absolute right-5 top-3 leading-none">I</div>
+        <div class="relative z-10">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="lesson-arc-badge" class="px-3 py-1 text-[11px] font-semibold tracking-wide uppercase rounded-full"></span>
+              <span id="lesson-era-badge" class="px-3 py-1 text-[11px] font-medium rounded-full bg-stone-100 text-stone-600 dark:bg-slate-800 dark:text-slate-300 border border-stone-200/70 dark:border-slate-700"></span>
+            </div>
+            <span id="lesson-status-badge" class="px-3 py-1 text-xs font-semibold rounded-full"></span>
+          </div>
+          <h2 id="lesson-title" class="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-stone-900 dark:text-white leading-tight"></h2>
+          <p id="lesson-author" class="text-sm sm:text-base font-medium text-stone-500 dark:text-slate-400 mt-1.5"></p>
+          <p id="lesson-tagline" class="text-sm sm:text-base text-stone-700 dark:text-slate-300 mt-3 leading-relaxed max-w-3xl"></p>
+        </div>
+      </section>
+
+      <!-- Segmented Section Tabs -->
+      <div class="p-1.5 rounded-2xl bg-stone-200/65 dark:bg-slate-900/90 border border-stone-200/80 dark:border-slate-800 flex items-center gap-1 overflow-x-auto" role="tablist">
+        <button type="button" data-tab="lab" class="tab-btn flex-1 min-w-[130px] px-3.5 py-2.5 text-xs sm:text-sm font-semibold rounded-xl transition-all whitespace-nowrap">1. Interactive Lab</button>
+        <button type="button" data-tab="story" class="tab-btn flex-1 min-w-[130px] px-3.5 py-2.5 text-xs sm:text-sm font-semibold rounded-xl transition-all whitespace-nowrap">2. History &amp; Core Idea</button>
+        <button type="button" data-tab="worked" class="tab-btn flex-1 min-w-[130px] px-3.5 py-2.5 text-xs sm:text-sm font-semibold rounded-xl transition-all whitespace-nowrap">3. Worked Example</button>
+        <button type="button" data-tab="puzzle" class="tab-btn flex-1 min-w-[130px] px-3.5 py-2.5 text-xs sm:text-sm font-semibold rounded-xl transition-all whitespace-nowrap">4. Check-In Puzzle</button>
+      </div>
+
+      <!-- Panel 1: Interactive Lab -->
+      <section id="panel-lab" class="fade-in bg-white dark:bg-[#121722] rounded-3xl border border-stone-200/90 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-stone-100 dark:border-slate-800/80">
+          <div>
+            <h3 id="lab-title" class="font-editorial text-xl sm:text-2xl font-bold tracking-tight"></h3>
+            <p id="lab-subtitle" class="text-xs sm:text-sm text-stone-500 dark:text-slate-400 mt-1"></p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-900">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            Live Interactive
+          </span>
+        </div>
+        <div id="lab-mount" class="space-y-5"></div>
+      </section>
+
+      <!-- Panel 2: History & Core Idea -->
+      <section id="panel-story" class="hidden fade-in bg-white dark:bg-[#121722] rounded-3xl border border-stone-200/90 dark:border-slate-800 p-6 sm:p-7 shadow-sm space-y-6">
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">Historical Context &middot; Why It Mattered</h3>
+          <p id="story-history" class="text-stone-700 dark:text-slate-300 leading-relaxed text-sm sm:text-base"></p>
+        </div>
+        <div class="p-5 rounded-2xl bg-[#faf8f4] dark:bg-[#0e121b] border border-stone-200/80 dark:border-slate-800">
+          <h4 class="font-editorial text-lg font-bold mb-3">Key Breakthroughs in This Text</h4>
+          <ul id="story-bullets" class="space-y-2.5 text-sm text-stone-700 dark:text-slate-300 list-disc pl-5 leading-relaxed"></ul>
+        </div>
+        <div class="p-5 rounded-2xl bg-gradient-to-r from-indigo-50/90 to-sky-50/70 dark:from-indigo-950/40 dark:to-slate-900 border border-indigo-200/70 dark:border-indigo-900/70">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-indigo-700 dark:text-indigo-300 mb-1.5">Bridge to the Next Text</h4>
+          <p id="story-bridge" class="text-sm text-indigo-950 dark:text-indigo-200 leading-relaxed"></p>
+        </div>
+      </section>
+
+      <!-- Panel 3: Worked Example -->
+      <section id="panel-worked" class="hidden fade-in bg-white dark:bg-[#121722] rounded-3xl border border-stone-200/90 dark:border-slate-800 p-6 sm:p-7 shadow-sm space-y-5">
+        <div class="pb-3 border-b border-stone-100 dark:border-slate-800">
+          <h3 id="worked-title" class="font-editorial text-xl sm:text-2xl font-bold tracking-tight"></h3>
+          <p id="worked-problem" class="text-sm text-stone-600 dark:text-slate-300 mt-1.5 leading-relaxed"></p>
+        </div>
+        <div id="worked-steps" class="space-y-3"></div>
+        <div class="p-5 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-900/60">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-amber-800 dark:text-amber-300 mb-1.5">Deep Insight</h4>
+          <p id="worked-insight" class="text-sm text-amber-950 dark:text-amber-100 leading-relaxed"></p>
+        </div>
+      </section>
+
+      <!-- Panel 4: Check-In Puzzle -->
+      <section id="panel-puzzle" class="hidden fade-in bg-white dark:bg-[#121722] rounded-3xl border border-stone-200/90 dark:border-slate-800 p-6 sm:p-7 shadow-sm space-y-5">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-stone-100 dark:border-slate-800">
+          <h3 class="font-editorial text-xl sm:text-2xl font-bold tracking-tight">Check-In Puzzle</h3>
+          <span id="puzzle-badge" class="text-xs font-semibold px-3 py-1 rounded-full">Not solved yet</span>
+        </div>
+        <p id="puzzle-question" class="text-sm sm:text-base text-stone-800 dark:text-slate-200 leading-relaxed font-medium"></p>
+        <div id="puzzle-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <button id="btn-puzzle-hint" type="button"
+            class="px-3.5 py-2 text-xs font-semibold rounded-xl border border-stone-200 bg-[#faf8f4] hover:bg-stone-200/60 dark:bg-slate-800 dark:border-slate-700 dark:hover:bg-slate-700 transition-colors">
+            Show Hint
+          </button>
+          <button id="btn-puzzle-solution" type="button"
+            class="px-3.5 py-2 text-xs font-semibold rounded-xl border border-stone-200 bg-[#faf8f4] hover:bg-stone-200/60 dark:bg-slate-800 dark:border-slate-700 dark:hover:bg-slate-700 transition-colors">
+            Reveal Explanation
+          </button>
+        </div>
+        <div id="puzzle-hint-box" class="hidden p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900 text-sm text-sky-900 dark:text-sky-200"></div>
+        <div id="puzzle-feedback-box" class="hidden p-4 rounded-2xl text-sm leading-relaxed"></div>
+      </section>
+
+      <!-- Bottom Lesson Stepper -->
+      <nav class="flex items-center justify-between gap-3 pt-1 pb-8">
+        <button id="btn-prev-lesson" type="button"
+          class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-stone-200 bg-white hover:bg-stone-100 dark:bg-[#121722] dark:border-slate-800 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors shadow-2xs">
+          &larr; Previous Text
+        </button>
+        <div id="lesson-counter" class="text-xs font-semibold tracking-wide uppercase text-stone-500 dark:text-slate-400"></div>
+        <button id="btn-next-lesson" type="button"
+          class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors shadow-sm">
+          Next Text &rarr;
+        </button>
+      </nav>
+    </main>
+  </div>
+
+  <!-- 4-Arc Dependency Map Modal -->
+  <div id="map-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
+    <div class="bg-white dark:bg-[#121722] rounded-3xl border border-stone-200 dark:border-slate-800 max-w-2xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-editorial text-2xl font-bold">The 4-Arc Conceptual Dependency Map</h3>
+          <p class="text-xs text-stone-500 dark:text-slate-400 mt-0.5">Select any treatise to jump straight to its interactive studio.</p>
+        </div>
+        <button id="btn-close-map" type="button" class="p-2 rounded-xl text-xl leading-none text-stone-500 hover:bg-stone-100 dark:hover:bg-slate-800">&times;</button>
+      </div>
+      <div id="map-modal-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CURRICULUM DATA: ALL 10 GREAT MATHEMATICAL TEXTS IN 4 LOGICAL ARCS
+    // =========================================================================
+    const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+
+    const ARCS = [
+      {
+        id: 1,
+        name: 'Arc 1: Proof & Algorithms',
+        dot: 'bg-indigo-500',
+        badge: 'bg-indigo-50 text-indigo-700 border border-indigo-200/70 dark:bg-indigo-950/70 dark:text-indigo-300 dark:border-indigo-900'
+      },
+      {
+        id: 2,
+        name: 'Arc 2: Algebra & Geometry',
+        dot: 'bg-teal-500',
+        badge: 'bg-teal-50 text-teal-700 border border-teal-200/70 dark:bg-teal-950/70 dark:text-teal-300 dark:border-teal-900'
+      },
+      {
+        id: 3,
+        name: 'Arc 3: Calculus & Numbers',
+        dot: 'bg-amber-500',
+        badge: 'bg-amber-50 text-amber-800 border border-amber-200/70 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-900'
+      },
+      {
+        id: 4,
+        name: 'Arc 4: Infinity & Logic',
+        dot: 'bg-rose-500',
+        badge: 'bg-rose-50 text-rose-700 border border-rose-200/70 dark:bg-rose-950/70 dark:text-rose-300 dark:border-rose-900'
+      }
+    ];
+
+    const LESSONS = [
+      {
+        id: 'euclid',
+        num: 1,
+        arcId: 1,
+        title: 'Elements',
+        author: 'Euclid of Alexandria',
+        shortAuthor: 'Euclid',
+        era: 'c. 300 BCE',
+        tagline: 'The axiomatic engine: building 465 theorems of geometry and number theory from 5 tiny postulates.',
+        labTitle: 'Book I, Proposition 1 — Straightedge & Compass Construction',
+        labSubtitle: 'Drag endpoints A or B and step through Euclid’s first proof to see why AC = BC = AB always holds.',
+        history: 'Before Euclid taught in Alexandria, Egypt and Babylon had centuries of accurate measurement recipes, but no universal standard of deductive proof. Euclid’s revolution was architectural: he began with just 5 geometric postulates and 5 common notions, then derived 465 propositions in a strict logical chain. For over 2,000 years, the Elements served as the gold standard for human reasoning.',
+        bullets: [
+          'Postulates 1–3 formalize the unmarked straightedge and collapsible compass.',
+          'Postulate 5 (the Parallel Postulate) looked suspiciously complex; failing to prove it from Postulates 1–4 eventually led to curved non-Euclidean geometry.',
+          'Books VII–IX establish foundational number theory, including the Euclidean Algorithm for GCDs and the proof that infinitely many primes exist.'
+        ],
+        bridge: 'While Greece perfected axiomatic deductive proof, Han Dynasty China was perfecting systematic algorithmic computation—leading straight to our second text, The Nine Chapters.',
+        workedTitle: 'Book IX, Prop 20 — Why There Are Infinitely Many Primes',
+        workedProblem: 'Prove that no finite list of prime numbers p₁, p₂, ..., pₙ can ever contain all primes.',
+        workedSteps: [
+          { label: 'Assume a finite list', detail: 'Suppose for contradiction that p₁, p₂, ..., pₙ are all the prime numbers in existence.' },
+          { label: 'Construct a new number', detail: 'Multiply them all together and add 1: N = (p₁ · p₂ · ... · pₙ) + 1.' },
+          { label: 'Check divisibility', detail: 'When you divide N by any pᵢ in our list, the remainder is always 1. So none of our listed primes divide N.' },
+          { label: 'Conclude', detail: 'Either N itself is a brand-new prime, or N has a prime factor not on our list. Either way, our finite list was incomplete. Q.E.D.' }
+        ],
+        workedInsight: 'Even in Proposition 1, Euclid missed a subtle continuity axiom: none of his 5 postulates actually guarantee that two intersecting circles share a point if the plane had irrational "holes." Closing that gap waited 2,200 years until Hilbert.',
+        puzzle: {
+          question: 'In Proposition 1, suppose A = (0, 0) and B = (1, 0). The two circles intersect at two points: C above the x-axis and D below it. What is the exact distance between C and D?',
+          options: ['1', '√2 (≈ 1.414)', '√3 (≈ 1.732)', '2'],
+          correct: 2,
+          hint: 'Point C is at (1/2, √3/2) and point D is its mirror image across the x-axis at (1/2, −√3/2).',
+          explanation: 'Since C = (1/2, √3/2) and D = (1/2, −√3/2), the vertical distance between them is √3/2 − (−√3/2) = √3. Bonus: segment CD automatically bisects AB at a perfect 90° right angle!'
+        }
+      },
+      {
+        id: 'nine_chapters',
+        num: 2,
+        arcId: 1,
+        title: 'The Nine Chapters on the Mathematical Art',
+        author: 'Compiled in Han Dynasty (Commentary by Liu Hui)',
+        shortAuthor: 'Han Dynasty / Liu Hui',
+        era: 'c. 1st Century CE',
+        tagline: 'The algorithmic powerhouse of East Asia: negative numbers, counting-rod arrays, and Gaussian elimination 1,700 years before Gauss.',
+        labTitle: 'Chapter 8 (Fangcheng) — Counting-Rod Matrix Elimination',
+        labSubtitle: 'Step through the ancient Chinese column-elimination algorithm to solve a 2×2 linear system of grain yields.',
+        history: 'Whereas Euclid prized abstract deductive proofs, The Nine Chapters (Jiuzhang Suanshu) organized mathematics around 246 concrete problems in land surveying, taxation, engineering, and grain distribution. Its eighth chapter, Fangcheng ("Rectangular Arrays"), laid out coefficients on a bamboo counting board—inventing matrix elimination and formal rules for negative numbers centuries before Europe.',
+        bullets: [
+          'Solved systems of up to 5 linear equations in 5 unknowns by systematically zeroing out entries in a rectangular table.',
+          'Introduced positive (red) and negative (black) counting rods with explicit sign rules for addition and subtraction.',
+          'Liu Hui’s 263 CE commentary inscribed a 3,072-sided polygon to approximate π ≈ 3.14159.'
+        ],
+        bridge: 'The Nine Chapters solved linear systems algorithmically on boards; next, in Baghdad, Al-Khwarizmi abstracted equation-solving into general verbal and geometric algebra.',
+        workedTitle: 'The Classic Grain Yield System (Chapter 8, Problem 1 Simplified)',
+        workedProblem: 'Suppose 3 bundles of top-grade grain + 2 bundles of medium grain = 29 dou, and 2 top + 3 medium = 26 dou. Find the yield of each.',
+        workedSteps: [
+          { label: 'Lay out the array', detail: 'Write the equations as rows: [3, 2 | 29] and [2, 3 | 26].' },
+          { label: 'Cross-multiply to match leading terms', detail: 'Multiply Row 2 by 3 → [6, 9 | 78]. Multiply Row 1 by 2 → [6, 4 | 58].' },
+          { label: 'Eliminate the first variable', detail: 'Subtract Row 1 from Row 2: [0, 5 | 20], which gives 5y = 20 → y = 4.' },
+          { label: 'Back-substitute', detail: 'Plug y = 4 into 3x + 2(4) = 29 → 3x = 21 → x = 7.' }
+        ],
+        workedInsight: 'Notice that by scaling rows with integers before subtracting, the Fangcheng method avoided messy fractions during elimination—a clever trick still used in exact integer linear algebra today.',
+        puzzle: {
+          question: 'You have the system: 2x + y = 11 and x + 3y = 13. If you multiply the second row by 2 and subtract the first row to eliminate x, what equation in y do you get?',
+          options: ['5y = 15 (so y = 3)', '2y = 2 (so y = 1)', '5y = 24 (so y = 4.8)', '7y = 15 (so y = 15/7)'],
+          correct: 0,
+          hint: 'Multiply (x + 3y = 13) by 2 to get 2x + 6y = 26, then subtract (2x + y = 11).',
+          explanation: '(2x + 6y) − (2x + y) = 26 − 11 gives 5y = 15, so y = 3 (and back-substituting gives x = 4).'
+        }
+      },
+      {
+        id: 'alkhwarizmi',
+        num: 3,
+        arcId: 2,
+        title: 'Al-Kitab al-Mukhtasar fi Hisab al-Jabr wal-Muqabala',
+        author: 'Muhammad ibn Musa al-Khwarizmi',
+        shortAuthor: 'Al-Khwarizmi',
+        era: 'c. 820 CE',
+        tagline: 'The birth of algebra: turning equation-solving into a universal, repeatable procedure.',
+        labTitle: 'Geometric Completing the Square (x² + bx = c)',
+        labSubtitle: 'Adjust b and c to watch Al-Khwarizmi split the bx rectangle into two halves and drop in the missing (b/2)² corner square.',
+        history: 'Working at Baghdad’s House of Wisdom, al-Khwarizmi wrote the first treatise treating algebra as an independent discipline. Its title gave us the word "algebra" (al-jabr = restoring a subtracted term to the other side), and his Latinized name gave us "algorithm." Even without modern x, +, or = symbols, he classified every quadratic into 6 canonical forms and proved his recipes geometrically.',
+        bullets: [
+          'Al-jabr ("completion"): moving negative terms across the equation to make everything positive.',
+          'Al-muqabala ("balancing"): combining like terms on opposite sides.',
+          'Proved the quadratic solution method by physically rearranging squares and rectangles.'
+        ],
+        bridge: 'Al-Khwarizmi used geometry to prove algebraic formulas. Eight centuries later, René Descartes flipped the relationship—using algebra to solve any problem in geometry.',
+        workedTitle: 'Al-Khwarizmi’s Signature Equation: x² + 10x = 39',
+        workedProblem: 'Solve x² + 10x = 39 geometrically without memorizing the quadratic formula.',
+        workedSteps: [
+          { label: 'Build the x² square and split 10x', detail: 'Start with a square of side x (area x²). Split the 10x rectangle into two 5 × x strips and glue one to the right edge and one to the bottom edge.' },
+          { label: 'Identify the missing corner', detail: 'Your L-shaped figure has total area 39, and is missing a tiny 5 × 5 square in the bottom-right corner.' },
+          { label: 'Complete the big square', detail: 'Add 5² = 25 to both sides. The completed square has side (x + 5) and total area 39 + 25 = 64.' },
+          { label: 'Take the square root', detail: 'Since (x + 5)² = 64, the side length is x + 5 = 8, giving x = 3.' }
+        ],
+        workedInsight: 'Every time you use the quadratic formula x = (−b ± √(b² − 4ac)) / 2a, you are just executing al-Khwarizmi’s corner-square trick in compressed symbolic notation.',
+        puzzle: {
+          question: 'To solve x² + 8x = 20 by completing the square, what area must you add to both sides, and what positive value of x results?',
+          options: ['Add 8; x = 4', 'Add 16; x = 2', 'Add 16; x = 6', 'Add 64; x = 4'],
+          correct: 1,
+          hint: 'Split 8x into two strips of width 4. The missing corner square is 4 × 4.',
+          explanation: 'Adding (8/2)² = 16 to both sides turns the equation into (x + 4)² = 36, so x + 4 = 6, giving x = 2.'
+        }
+      },
+      {
+        id: 'descartes',
+        num: 4,
+        arcId: 2,
+        title: 'La Géométrie',
+        author: 'René Descartes',
+        shortAuthor: 'Descartes',
+        era: '1637',
+        tagline: 'The great unification: fusing algebra and geometry via coordinates so curves become equations.',
+        labTitle: 'Analytic Geometry Bridge — Curves as Equations',
+        labSubtitle: 'Switch curve families, tweak parameters, and slide x to see how algebraic equations trace exact geometric loci.',
+        history: 'Published as an appendix to his philosophical Discourse on the Method, Descartes’s La Géométrie shattered the ancient wall between geometry (shapes) and algebra (numbers). By assigning coordinate pairs (x, y) to points on a plane, any geometric curve could be studied with algebraic manipulation—and vice versa. He also standardized modern notation: x, y, z for unknowns and a, b, c for constants.',
+        bullets: [
+          'Translated geometric intersections (lines, circles, conics) into solving simultaneous algebraic equations.',
+          'Introduced modern exponential notation (x², x³) and the x/y/z unknown convention.',
+          'Created the coordinate canvas without which Newton and Leibniz could never have invented calculus.'
+        ],
+        bridge: 'Once curves were expressed as algebraic functions y = f(x), the next urgent question was obvious: how fast is a curve changing at a single instant, and what area lies beneath it? Enter Newton.',
+        workedTitle: 'Intersecting a Line and a Circle Algebraically',
+        workedProblem: 'Where does the line y = x + 1 intersect the circle x² + y² = 5?',
+        workedSteps: [
+          { label: 'Substitute the line into the circle', detail: 'Replace y with (x + 1): x² + (x + 1)² = 5.' },
+          { label: 'Expand and simplify', detail: '2x² + 2x + 1 = 5 → 2x² + 2x − 4 = 0 → x² + x − 2 = 0.' },
+          { label: 'Factor the quadratic', detail: '(x + 2)(x − 1) = 0, giving x = 1 and x = −2.' },
+          { label: 'Recover y-coordinates', detail: 'Plug back into y = x + 1: the geometric intersections are (1, 2) and (−2, −1).' }
+        ],
+        workedInsight: 'With compass and straightedge, finding intersections meant carefully drawing arcs. With Descartes, geometry became symbol manipulation—and immediately scaled to curves of degree 3, 4, and beyond.',
+        puzzle: {
+          question: 'A circle has equation (x − 2)² + (y + 3)² = 25. What are its center coordinates and radius?',
+          options: ['Center (−2, 3), radius 25', 'Center (2, −3), radius 5', 'Center (2, −3), radius 25', 'Center (−2, 3), radius 5'],
+          correct: 1,
+          hint: 'Standard circle form is (x − h)² + (y − k)² = r². Watch the minus signs!',
+          explanation: 'Matching (x − 2)² + (y − (−3))² = 5² gives center (2, −3) and radius r = √25 = 5.'
+        }
+      },
+      {
+        id: 'newton',
+        num: 5,
+        arcId: 3,
+        title: 'Philosophiæ Naturalis Principia Mathematica',
+        author: 'Isaac Newton',
+        shortAuthor: 'Newton',
+        era: '1687',
+        tagline: 'Calculus meets the cosmos: laws of motion and universal gravitation uniting apples and planets.',
+        labTitle: 'Universal Gravitation & Orbital Trajectory Simulator',
+        labSubtitle: 'Adjust initial launch velocity v₀ to transition from a falling crash to circular, elliptical, and escape orbits.',
+        history: 'Prompted by Edmond Halley’s question about what force law produces elliptical planetary orbits, Newton spent 18 intense months writing the Principia. In it, he unveiled the three laws of motion, universal gravitation (F = GMm/r²), and the geometric machinery of calculus ("prime and ultimate ratios")—proving Kepler’s empirical laws of planetary motion from pure mathematics.',
+        bullets: [
+          'Unified terrestrial physics (falling bodies) and celestial mechanics (orbits and tides) under one inverse-square law.',
+          'Used instantaneous rates of change (derivatives) and infinite sums of areas (integrals) to connect force, velocity, and position.',
+          'Demonstrated Kepler’s Second Law: a planet sweeps out equal areas in equal times because angular momentum is conserved.'
+        ],
+        bridge: 'Newton presented the Principia in dense geometric proofs. A generation later, Leonhard Euler transformed calculus into sleek, algebraic function-based analysis.',
+        workedTitle: 'Deriving Circular Orbital Velocity from F = ma',
+        workedProblem: 'What exact speed v keeps a satellite in a circular orbit of radius r around a planet of mass M?',
+        workedSteps: [
+          { label: 'Equate gravity to centripetal force', detail: 'Gravity provides the inward pull: G·M·m / r² = m·v² / r.' },
+          { label: 'Cancel satellite mass m', detail: 'Divide both sides by m: the orbit depends only on the planet’s mass M, not how heavy the satellite is!' },
+          { label: 'Solve for v²', detail: 'Multiply both sides by r: v² = GM / r.' },
+          { label: 'Take the square root', detail: 'Circular speed is v_circ = √(GM / r). Escape velocity is √2 times faster: v_esc = √(2GM / r).' }
+        ],
+        workedInsight: 'Because √2 ≈ 1.414, increasing a circular satellite’s speed by just 41.4% breaks it completely free of the planet’s gravity forever.',
+        puzzle: {
+          question: 'If a planet orbits at 4 times Earth’s distance from the Sun (r → 4r), how does the Sun’s gravitational force on it change, and how does its circular orbital speed change?',
+          options: ['Force drops to 1/4; speed drops to 1/4', 'Force drops to 1/16; speed drops to 1/2', 'Force drops to 1/16; speed drops to 1/4', 'Force drops to 1/8; speed drops to 1/2'],
+          correct: 1,
+          hint: 'Force scales as 1/r², while circular orbital speed scales as 1/√r.',
+          explanation: 'At 4r, force scales by 1/4² = 1/16, while v = √(GM/r) scales by 1/√4 = 1/2—so outer planets move much more slowly.'
+        }
+      },
+      {
+        id: 'euler',
+        num: 6,
+        arcId: 3,
+        title: 'Introductio in analysin infinitorum',
+        author: 'Leonhard Euler',
+        shortAuthor: 'Euler',
+        era: '1748',
+        tagline: 'Modern analysis is born: functions, infinite series, and the most celebrated equation in mathematics.',
+        labTitle: 'Euler’s Formula (e^(iθ) = cos θ + i sin θ) & Complex Unit Circle',
+        labSubtitle: 'Scrub angle θ around the complex unit circle—stop at θ = π to see e^(iπ) + 1 = 0 light up.',
+        history: 'If Newton invented the engine of calculus, Leonhard Euler designed the dashboard and steering wheel we still drive today. In his 1748 Introductio, Euler shifted mathematics away from geometric curves and centered it on the abstract function f(x). He popularized e, i, π, Σ, and f(x), and showed that exponentials and trigonometry are secretly the exact same phenomenon in the complex plane.',
+        bullets: [
+          'Defined logarithms and exponentials cleanly via infinite series: e^x = Σ xⁿ/n!.',
+          'Proved Euler’s Formula e^(iθ) = cos θ + i sin θ by plugging iθ into the Taylor series for e^x.',
+          'Set θ = π to reveal Euler’s Identity: e^(iπ) + 1 = 0, linking five fundamental constants.'
+        ],
+        bridge: 'Euler mastered continuous analysis and infinite series, while also dabbling deeply in prime numbers. Next, Carl Friedrich Gauss brought the same towering structure to pure whole numbers.',
+        workedTitle: 'Proving e^(iθ) = cos θ + i sin θ via Power Series',
+        workedProblem: 'Start from e^z = 1 + z + z²/2! + z³/3! + z⁴/4! + ... and substitute z = iθ.',
+        workedSteps: [
+          { label: 'Expand powers of i', detail: 'Use i² = −1, i³ = −i, i⁴ = 1, i⁵ = i. The series becomes: 1 + iθ − θ²/2! − iθ³/3! + θ⁴/4! + iθ⁵/5! − ...' },
+          { label: 'Separate real and imaginary parts', detail: 'Real part: (1 − θ²/2! + θ⁴/4! − ...). Imaginary part: i·(θ − θ³/3! + θ⁵/5! − ...).' },
+          { label: 'Recognize cos θ and sin θ', detail: 'The real series is the exact Taylor series for cos θ; the imaginary series is sin θ.' },
+          { label: 'Plug in θ = π', detail: 'e^(iπ) = cos(π) + i sin(π) = −1 + 0i = −1, hence e^(iπ) + 1 = 0.' }
+        ],
+        workedInsight: 'Multiplying a complex number by e^(iθ) simply rotates it counterclockwise by angle θ. That is why electrical engineering, signal processing, and quantum mechanics all run on Euler’s formula.',
+        puzzle: {
+          question: 'Using Euler’s Formula e^(iθ) = cos θ + i sin θ, what is the value of e^(iπ/2)?',
+          options: ['−1', '1', 'i', '−i'],
+          correct: 2,
+          hint: 'Evaluate cos(π/2) and sin(π/2) at 90 degrees on the unit circle.',
+          explanation: 'At θ = π/2 (90°), cos(π/2) = 0 and sin(π/2) = 1, so e^(iπ/2) = 0 + i(1) = i.'
+        }
+      },
+      {
+        id: 'gauss',
+        num: 7,
+        arcId: 3,
+        title: 'Disquisitiones Arithmeticae',
+        author: 'Carl Friedrich Gauss',
+        shortAuthor: 'Gauss',
+        era: '1801',
+        tagline: 'The bible of modern number theory: modular arithmetic, clock-face algebra, and deep prime symmetries.',
+        labTitle: 'Modular Arithmetic Clock & Power Orbits (aᵏ mod n)',
+        labSubtitle: 'Choose a modulus n and multiplier a to trace modular cycles around the clock and spot quadratic residues.',
+        history: 'Finished when Gauss was just 21 and published at 24, Disquisitiones Arithmeticae transformed number theory from a drawer of clever puzzles into a unified, grand discipline. In its very first page, Gauss introduced the congruence symbol a ≡ b (mod n)—turning remainder arithmetic into an algebraic system that now secures virtually all modern internet encryption (RSA and elliptic curves).',
+        bullets: [
+          'Formalized modular arithmetic ("clock arithmetic") and proved the Fundamental Theorem of Arithmetic (unique prime factorization).',
+          'Gave the first complete proof of the Law of Quadratic Reciprocity, which Gauss called the "Golden Theorem."',
+          'Proved a regular 17-gon is constructible with compass and straightedge—the first advance on that problem since Euclid.'
+        ],
+        bridge: 'By the late 1800s, calculus and number theory both relied on infinite collections of numbers, yet nobody had rigorously defined what "infinity" actually was. Enter Georg Cantor.',
+        workedTitle: 'Computing Huge Powers Effortlessly with Modular Arithmetic',
+        workedProblem: 'What is the last digit of 3¹⁰⁰? (Equivalently, compute 3¹⁰⁰ mod 10.)',
+        workedSteps: [
+          { label: 'List small powers mod 10', detail: '3¹ ≡ 3, 3² ≡ 9, 3³ ≡ 27 ≡ 7, 3⁴ ≡ 81 ≡ 1 (mod 10).' },
+          { label: 'Exploit the cycle of length 4', detail: 'Because 3⁴ ≡ 1 (mod 10), every block of four powers multiplies by 1.' },
+          { label: 'Rewrite the exponent', detail: 'Write 3¹⁰⁰ = (3⁴)²⁵.' },
+          { label: 'Evaluate mod 10', detail: '(3⁴)²⁵ ≡ 1²⁵ ≡ 1 (mod 10). The last digit of 3¹⁰⁰ is 1!' }
+        ],
+        workedInsight: 'Modular exponentiation lets computers raise 600-digit numbers to 600-digit powers mod n in milliseconds—the exact engine behind HTTPS encryption.',
+        puzzle: {
+          question: 'What is 2¹⁰ mod 7?',
+          options: ['1', '2', '4', '6'],
+          correct: 1,
+          hint: 'Notice that 2³ = 8 ≡ 1 (mod 7). Break 10 into 3·3 + 1.',
+          explanation: 'Since 2³ ≡ 1 (mod 7), we have 2¹⁰ = (2³)³ · 2¹ ≡ 1³ · 2 ≡ 2 (mod 7).'
+        }
+      },
+      {
+        id: 'cantor',
+        num: 8,
+        arcId: 4,
+        title: 'Contributions to the Founding of the Theory of Transfinite Numbers',
+        author: 'Georg Cantor',
+        shortAuthor: 'Cantor',
+        era: '1895–1897',
+        tagline: 'Taming infinity: proving that some infinities are strictly larger than others.',
+        labTitle: 'Cantor’s Diagonalization Playground',
+        labSubtitle: 'Click any digit in the infinite list of real numbers below and watch the diagonal anti-number mutate to escape the list.',
+        history: 'For two millennia, mathematicians treated infinity as a taboo "potential" limit rather than a finished object. Georg Cantor dared to compare infinite sets by pairing their elements one-to-one. He shocked the world by proving that the fractions (ℚ) are the same size as the whole numbers (ℕ), yet the real numbers (ℝ) are strictly larger—unlocking an endless ladder of infinities.',
+        bullets: [
+          'Two sets have the same size (cardinality) iff there is a one-to-one pairing (bijection) between them.',
+          'Countable infinity (ℵ₀): ℕ, ℤ, and ℚ can all be placed in a numbered list.',
+          'Uncountable infinity: Cantor’s diagonal argument proves no list can ever capture all real numbers between 0 and 1.'
+        ],
+        bridge: 'Cantor’s diagonal trick—building a self-referential object that contradicts any complete list—became the master weapon of 20th-century logic, used directly by both Gödel and Turing.',
+        workedTitle: 'Cantor’s Diagonal Proof in 4 Lines',
+        workedProblem: 'Prove that the real numbers between 0 and 1 cannot be put into a complete numbered list.',
+        workedSteps: [
+          { label: 'Assume a complete list exists', detail: 'Suppose someone hands you an infinite numbered list r₁, r₂, r₃, ... claiming to contain every decimal in (0, 1).' },
+          { label: 'Read down the main diagonal', detail: 'Look at the 1st digit of r₁, the 2nd digit of r₂, the 3rd digit of r₃, and so on.' },
+          { label: 'Flip every diagonal digit', detail: 'Build a new number D whose n-th digit differs from the n-th digit of rₙ (e.g., swap 3 → 7, anything else → 3).' },
+          { label: 'Spot the contradiction', detail: 'D cannot equal r₁ (differs at digit 1), cannot equal r₂ (differs at digit 2), and in general cannot equal ANY rₙ. The list is missing D!' }
+        ],
+        workedInsight: 'Notice we avoid flipping to 0 or 9 so we never collide with twin decimal representations like 0.4999... = 0.5000.... Clean, airtight, and unforgettable.',
+        puzzle: {
+          question: 'Which of the following infinite sets is strictly LARGER than the set of natural numbers {1, 2, 3, ...}?',
+          options: ['All even integers', 'All positive and negative integers (ℤ)', 'All rational fractions (ℚ)', 'All real numbers between 0 and 0.01'],
+          correct: 3,
+          hint: 'Even a tiny continuous interval like (0, 0.01) stretches one-to-one onto (0, 1) via f(x) = 100x.',
+          explanation: 'Even integers, all integers ℤ, and all fractions ℚ are all countably infinite (size ℵ₀). The interval (0, 0.01) has the exact same uncountable cardinality as the entire real line ℝ!'
+        }
+      },
+      {
+        id: 'godel',
+        num: 9,
+        arcId: 4,
+        title: 'On Formally Undecidable Propositions',
+        author: 'Kurt Gödel',
+        shortAuthor: 'Gödel',
+        era: '1931',
+        tagline: 'The limits of proof: any consistent math system strong enough for arithmetic contains truths it cannot prove.',
+        labTitle: 'Gödel Numbering Encoder (Syntax → Prime Powers)',
+        labSubtitle: 'Choose a logical formula or type symbols from the alphabet to see how Gödel turned statements about math into unique integers.',
+        history: 'In 1900, David Hilbert challenged mathematicians to build one complete, consistent set of axioms that could mechanically prove every mathematical truth. In 1931, a 25-year-old Kurt Gödel shattered that dream in a 25-page paper. By encoding logical formulas as giant prime-factorized integers, he let arithmetic talk about its own proofs—constructing a valid mathematical sentence that says, "I am not provable."',
+        bullets: [
+          'Gödel Numbering assigns every symbol a code, and encodes a formula as 2^(c₁) · 3^(c₂) · 5^(c₃) · ... (unique by Gauss’s prime factorization!).',
+          'First Incompleteness Theorem: Any consistent, computable formal system strong enough for arithmetic has true statements it cannot prove.',
+          'Second Incompleteness Theorem: Such a system cannot even prove its own consistency.'
+        ],
+        bridge: 'Gödel proved that truth outruns proof. Five years later, Alan Turing asked the companion question: can a machine at least decide which statements are provable?',
+        workedTitle: 'Encoding "0 = 0" as a Single Gödel Number',
+        workedProblem: 'Using the symbol table {0 → 6, = → 5}, encode the formula "0=0" as a unique integer.',
+        workedSteps: [
+          { label: 'Map each symbol to its code', detail: '"0" → 6, "=" → 5, "0" → 6.' },
+          { label: 'Assign consecutive primes', detail: 'Use the first three primes (2, 3, 5) as bases, and the symbol codes as exponents.' },
+          { label: 'Multiply them together', detail: 'G("0=0") = 2⁶ × 3⁵ × 5⁶ = 64 × 243 × 15,625 = 243,000,000.' },
+          { label: 'Decode uniquely back to symbols', detail: 'Because prime factorization is unique, factoring 243,000,000 recovers exponents (6, 5, 6) → "0=0" with zero ambiguity.' }
+        ],
+        workedInsight: 'Once proofs are just numbers, "x is a valid proof of formula y" becomes an ordinary arithmetic relation—allowing Gödel to apply Cantor’s diagonal trick to build a true-but-unprovable sentence G.',
+        puzzle: {
+          question: 'Suppose Gödel’s self-referential sentence G ("G is not provable in system S") WERE provable inside a consistent system S. What would go wrong?',
+          options: ['G would be true and provable, causing no issue', 'S would prove a false statement, making S inconsistent', 'The Gödel number of G would become prime', 'Arithmetic would stop being commutative'],
+          correct: 1,
+          hint: 'Read what G claims about itself: if S proves G, then G’s claim ("I am not provable") is FALSE.',
+          explanation: 'If S proved G, then G would be provable—which directly contradicts what G asserts, meaning S proved a falsehood (inconsistency). Therefore, if S is consistent, G must be unprovable—and hence TRUE!'
+        }
+      },
+      {
+        id: 'turing',
+        num: 10,
+        arcId: 4,
+        title: 'On Computable Numbers',
+        author: 'Alan Turing',
+        shortAuthor: 'Turing',
+        era: '1936',
+        tagline: 'The birth of computer science: formalizing algorithms with a tape, a head, and the Halting Problem.',
+        labTitle: 'Live Turing Machine Tape Simulator',
+        labSubtitle: 'Pick a program, then hit Step or Auto-Run to watch the read/write head execute state transitions on the tape.',
+        history: 'To answer Hilbert’s Entscheidungsproblem ("is there a mechanical algorithm to decide if any math statement is provable?"), 24-year-old Alan Turing first had to mathematically define what an "algorithm" is. He imagined a human clerk reduced to pure essentials: an infinite strip of paper squares, a read/write head, and a finite table of rules. Along the way, he invented the Universal Turing Machine—the theoretical blueprint of every modern programmable computer.',
+        bullets: [
+          'A Turing Machine needs only a tape, a head, and a finite state table to compute anything any supercomputer can compute.',
+          'The Universal Turing Machine reads another machine’s description from its tape and simulates it—inventing stored-program software.',
+          'The Halting Problem (proved via Cantor’s diagonalization!) shows no algorithm can ever predict whether arbitrary programs will halt or loop forever.'
+        ],
+        bridge: 'Full circle! From Euclid’s 5 postulates to Turing’s tape, all 10 texts form one continuous story of human reason formalizing space, quantity, change, infinity, and computation.',
+        workedTitle: 'Why the Halting Problem Is Unsolvable (Diagonalization Strikes Again)',
+        workedProblem: 'Prove no program H(P, x) can accurately decide whether any program P halts on input x.',
+        workedSteps: [
+          { label: 'Assume a Halting Oracle H exists', detail: 'Suppose H(P, x) always returns HALTS or LOOPS for every program P and input x.' },
+          { label: 'Build a contrarian program D(P)', detail: 'Define D(P) to run H(P, P): if H says P halts on itself, D intentionally loops forever; if H says P loops, D immediately halts.' },
+          { label: 'Feed D to itself: run D(D)', detail: 'What happens when we run D on its own source code?' },
+          { label: 'Contradiction!', detail: 'If D(D) halts, then H(D, D) said HALTS, so D(D) must loop. If D(D) loops, H(D, D) said LOOPS, so D(D) must halt. Thus H cannot exist!' }
+        ],
+        workedInsight: 'Look at the thread running through Arc 4: Cantor flipped diagonal digits, Gödel flipped provability, and Turing flipped halting. One core idea—self-reference plus negation—defined the boundaries of modern math and computing.',
+        puzzle: {
+          question: 'Why does a Universal Turing Machine matter so much to modern computing?',
+          options: [
+            'It solves the Halting Problem for all programs',
+            'It proves you need a separate physical circuit for every new task',
+            'One fixed machine can simulate any other algorithm simply by reading its instructions as data',
+            'It runs infinitely fast with zero memory'
+          ],
+          correct: 2,
+          hint: 'Think about the difference between a single-purpose pocket calculator and your laptop or smartphone.',
+          explanation: 'A Universal Turing Machine treats a program’s rules as input data on the tape—meaning one general-purpose piece of hardware can run any software you feed it.'
+        }
+      }
+    ];
+
+    // =========================================================================
+    // STATE & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'great_math_texts_studio_v1';
+    let state = {
+      lessonIndex: 0,
+      activeTab: 'lab',
+      solved: {},
+      dark: false
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (typeof parsed.lessonIndex === 'number' && parsed.lessonIndex >= 0 && parsed.lessonIndex < LESSONS.length) {
+          state.lessonIndex = parsed.lessonIndex;
+        }
+        if (parsed.solved && typeof parsed.solved === 'object') state.solved = parsed.solved;
+        if (typeof parsed.dark === 'boolean') state.dark = parsed.dark;
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          lessonIndex: state.lessonIndex,
+          solved: state.solved,
+          dark: state.dark
+        }));
+      } catch (e) {}
+    }
+
+    let activeCleanup = null;
+    function cleanupActiveLab() {
+      if (typeof activeCleanup === 'function') {
+        activeCleanup();
+        activeCleanup = null;
+      }
+    }
+
+    // =========================================================================
+    // THEME HANDLING
+    // =========================================================================
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.dark);
+      document.getElementById('icon-sun').classList.toggle('hidden', !state.dark);
+      document.getElementById('icon-moon').classList.toggle('hidden', state.dark);
+    }
+
+    // =========================================================================
+    // SIDEBAR & PROGRESS RENDERING
+    // =========================================================================
+    function updateProgressUI() {
+      const solvedCount = LESSONS.filter(l => state.solved[l.id]).length;
+      const pct = Math.round((solvedCount / LESSONS.length) * 100);
+      document.getElementById('top-progress-bar').style.width = pct + '%';
+      document.getElementById('top-progress-text').textContent = `${solvedCount}/${LESSONS.length}`;
+    }
+
+    function renderSidebar() {
+      const container = document.getElementById('sidebar-nav');
+      container.innerHTML = '';
+
+      ARCS.forEach(arc => {
+        const group = document.createElement('div');
+        const heading = document.createElement('div');
+        heading.className = 'flex items-center gap-2 px-2 mb-2';
+        heading.innerHTML = `<span class="w-2 h-2 rounded-full ${arc.dot}"></span><span class="text-[10px] font-bold uppercase tracking-widest text-stone-500 dark:text-slate-400">${arc.name}</span>`;
+        group.appendChild(heading);
+
+        const list = document.createElement('div');
+        list.className = 'space-y-1';
+
+        LESSONS.forEach((lesson, idx) => {
+          if (lesson.arcId !== arc.id) return;
+          const isActive = idx === state.lessonIndex;
+          const isSolved = Boolean(state.solved[lesson.id]);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = [
+            'w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left text-xs transition-all',
+            isActive
+              ? 'bg-white text-stone-900 font-semibold shadow-sm ring-1 ring-stone-200/90 dark:bg-[#161c2b] dark:text-white dark:ring-slate-700'
+              : 'text-stone-600 hover:bg-stone-200/50 dark:text-slate-300 dark:hover:bg-slate-800/60'
+          ].join(' ');
+
+          const numBadge = document.createElement('span');
+          numBadge.className = [
+            'w-5 h-5 rounded-lg flex items-center justify-center text-[10px] font-bold shrink-0',
+            isSolved
+              ? 'bg-emerald-500 text-white'
+              : isActive
+                ? 'bg-indigo-600 text-white'
+                : 'bg-stone-200/90 text-stone-600 dark:bg-slate-800 dark:text-slate-400'
+          ].join(' ');
+          numBadge.textContent = isSolved ? '✓' : ROMAN[idx];
+
+          const textWrap = document.createElement('div');
+          textWrap.className = 'min-w-0 flex-1';
+          const titleEl = document.createElement('div');
+          titleEl.className = 'truncate';
+          titleEl.textContent = lesson.title;
+          const subEl = document.createElement('div');
+          subEl.className = 'text-[10px] text-stone-400 dark:text-slate-500 truncate mt-0.5';
+          subEl.textContent = `${lesson.shortAuthor} · ${lesson.era}`;
+
+          textWrap.appendChild(titleEl);
+          textWrap.appendChild(subEl);
+          btn.appendChild(numBadge);
+          btn.appendChild(textWrap);
+
+          btn.addEventListener('click', () => {
+            selectLesson(idx);
+            closeMobileSidebar();
+          });
+          list.appendChild(btn);
+        });
+
+        group.appendChild(list);
+        container.appendChild(group);
+      });
+    }
+
+    function renderMapModal() {
+      const grid = document.getElementById('map-modal-grid');
+      grid.innerHTML = '';
+      ARCS.forEach(arc => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl border border-stone-200 dark:border-slate-800 bg-[#faf8f4] dark:bg-[#0e121b] space-y-2.5';
+        const title = document.createElement('div');
+        title.className = 'flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-stone-600 dark:text-slate-300';
+        title.innerHTML = `<span class="w-2 h-2 rounded-full ${arc.dot}"></span><span>${arc.name}</span>`;
+        card.appendChild(title);
+
+        LESSONS.forEach((lesson, idx) => {
+          if (lesson.arcId !== arc.id) return;
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-white dark:bg-[#121722] border border-stone-200/80 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 text-left text-xs transition-all';
+          row.innerHTML = `<span class="font-semibold truncate">${ROMAN[idx]}. ${lesson.title}</span><span class="text-[11px] shrink-0 ${state.solved[lesson.id] ? 'text-emerald-600 dark:text-emerald-400 font-bold' : 'text-stone-400 dark:text-slate-500'}">${state.solved[lesson.id] ? 'Mastered ✓' : lesson.era}</span>`;
+          row.addEventListener('click', () => {
+            selectLesson(idx);
+            document.getElementById('map-modal').classList.add('hidden');
+            document.getElementById('map-modal').classList.remove('flex');
+          });
+          card.appendChild(row);
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // TABS & LESSON RENDERER
+    // =========================================================================
+    function setActiveTab(tab) {
+      state.activeTab = tab;
+      ['lab', 'story', 'worked', 'puzzle'].forEach(t => {
+        document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = [
+          'tab-btn flex-1 min-w-[130px] px-3.5 py-2.5 text-xs sm:text-sm font-semibold rounded-xl transition-all whitespace-nowrap',
+          active
+            ? 'bg-white dark:bg-[#1b2335] text-indigo-700 dark:text-indigo-300 shadow-sm ring-1 ring-stone-200/70 dark:ring-slate-700'
+            : 'text-stone-600 dark:text-slate-400 hover:text-stone-900 dark:hover:text-white'
+        ].join(' ');
+      });
+    }
+
+    function selectLesson(idx) {
+      cleanupActiveLab();
+      state.lessonIndex = idx;
+      saveState();
+      renderLesson();
+      renderSidebar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderLesson() {
+      const lesson = LESSONS[state.lessonIndex];
+      const arc = ARCS.find(a => a.id === lesson.arcId);
+      const isSolved = Boolean(state.solved[lesson.id]);
+
+      document.getElementById('lesson-roman-watermark').textContent = ROMAN[state.lessonIndex];
+      const arcBadge = document.getElementById('lesson-arc-badge');
+      arcBadge.textContent = arc.name;
+      arcBadge.className = `px-3 py-1 text-[11px] font-semibold tracking-wide uppercase rounded-full ${arc.badge}`;
+      document.getElementById('lesson-era-badge').textContent = lesson.era;
+
+      const statusBadge = document.getElementById('lesson-status-badge');
+      statusBadge.textContent = isSolved ? 'Mastered ✓' : `Treatise ${lesson.num} of ${LESSONS.length}`;
+      statusBadge.className = isSolved
+        ? 'px-3 py-1 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-900'
+        : 'px-3 py-1 text-xs font-semibold rounded-full bg-stone-100 text-stone-600 dark:bg-slate-800 dark:text-slate-300';
+
+      document.getElementById('lesson-title').textContent = lesson.title;
+      document.getElementById('lesson-author').textContent = `${lesson.author} · ${lesson.era}`;
+      document.getElementById('lesson-tagline').textContent = lesson.tagline;
+
+      // Story Panel
+      document.getElementById('story-history').textContent = lesson.history;
+      const bulletsEl = document.getElementById('story-bullets');
+      bulletsEl.innerHTML = '';
+      lesson.bullets.forEach(b => {
+        const li = document.createElement('li');
+        li.textContent = b;
+        bulletsEl.appendChild(li);
+      });
+      document.getElementById('story-bridge').textContent = lesson.bridge;
+
+      // Worked Example Panel
+      document.getElementById('worked-title').textContent = lesson.workedTitle;
+      document.getElementById('worked-problem').textContent = lesson.workedProblem;
+      const stepsEl = document.getElementById('worked-steps');
+      stepsEl.innerHTML = '';
+      lesson.workedSteps.forEach((st, i) => {
+        const box = document.createElement('div');
+        box.className = 'p-4 rounded-2xl bg-[#faf8f4] dark:bg-[#0e121b] border border-stone-200/80 dark:border-slate-800 flex gap-3.5';
+        box.innerHTML = `
+          <div class="w-7 h-7 rounded-xl bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 shadow-xs">${i + 1}</div>
+          <div class="min-w-0">
+            <div class="text-sm font-bold">${st.label}</div>
+            <div class="text-sm text-stone-600 dark:text-slate-300 mt-1 leading-relaxed">${st.detail}</div>
+          </div>`;
+        stepsEl.appendChild(box);
+      });
+      document.getElementById('worked-insight').textContent = lesson.workedInsight;
+
+      // Puzzle Panel
+      renderPuzzle(lesson);
+
+      // Interactive Lab
+      document.getElementById('lab-title').textContent = lesson.labTitle;
+      document.getElementById('lab-subtitle').textContent = lesson.labSubtitle;
+      mountLab(lesson.id);
+
+      // Footer Stepper
+      document.getElementById('btn-prev-lesson').disabled = state.lessonIndex === 0;
+      document.getElementById('btn-next-lesson').disabled = state.lessonIndex === LESSONS.length - 1;
+      document.getElementById('lesson-counter').textContent = `Treatise ${ROMAN[state.lessonIndex]} · ${lesson.num} / ${LESSONS.length}`;
+
+      setActiveTab(state.activeTab);
+      updateProgressUI();
+    }
+
+    function renderPuzzle(lesson) {
+      const pz = lesson.puzzle;
+      const solved = Boolean(state.solved[lesson.id]);
+      const badge = document.getElementById('puzzle-badge');
+      badge.textContent = solved ? 'Solved ✓' : 'Not solved yet';
+      badge.className = solved
+        ? 'text-xs font-semibold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300'
+        : 'text-xs font-semibold px-3 py-1 rounded-full bg-stone-100 text-stone-600 dark:bg-slate-800 dark:text-slate-300';
+
+      document.getElementById('puzzle-question').textContent = pz.question;
+      const hintBox = document.getElementById('puzzle-hint-box');
+      const feedbackBox = document.getElementById('puzzle-feedback-box');
+      hintBox.textContent = 'Hint: ' + pz.hint;
+      hintBox.classList.add('hidden');
+      feedbackBox.classList.add('hidden');
+
+      const optsEl = document.getElementById('puzzle-options');
+      optsEl.innerHTML = '';
+      pz.options.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'p-4 rounded-2xl border border-stone-200 dark:border-slate-800 bg-[#faf8f4] dark:bg-[#0e121b] hover:border-indigo-500 text-left text-sm font-medium transition-all';
+        btn.textContent = optText;
+        btn.addEventListener('click', () => {
+          const correct = i === pz.correct;
+          Array.from(optsEl.children).forEach((child, idx) => {
+            child.classList.remove('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/50', 'border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/50');
+            if (idx === i) {
+              child.classList.add(
+                correct ? 'border-emerald-500' : 'border-rose-500',
+                correct ? 'bg-emerald-50' : 'bg-rose-50',
+                correct ? 'dark:bg-emerald-950/50' : 'dark:bg-rose-950/50'
+              );
+            }
+          });
+          feedbackBox.classList.remove('hidden');
+          if (correct) {
+            state.solved[lesson.id] = true;
+            saveState();
+            updateProgressUI();
+            renderSidebar();
+            badge.textContent = 'Solved ✓';
+            badge.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300';
+            document.getElementById('lesson-status-badge').textContent = 'Mastered ✓';
+            document.getElementById('lesson-status-badge').className = 'px-3 py-1 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-900';
+            feedbackBox.className = 'p-4 rounded-2xl text-sm leading-relaxed bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-900 text-emerald-900 dark:text-emerald-200';
+            feedbackBox.textContent = 'Correct! ' + pz.explanation;
+          } else {
+            feedbackBox.className = 'p-4 rounded-2xl text-sm leading-relaxed bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 text-rose-900 dark:text-rose-200';
+            feedbackBox.textContent = 'Not quite—try again or tap "Show Hint" for a nudge.';
+          }
+        });
+        optsEl.appendChild(btn);
+      });
+
+      document.getElementById('btn-puzzle-hint').onclick = () => {
+        hintBox.classList.toggle('hidden');
+      };
+      document.getElementById('btn-puzzle-solution').onclick = () => {
+        feedbackBox.classList.remove('hidden');
+        feedbackBox.className = 'p-4 rounded-2xl text-sm leading-relaxed bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-900 text-indigo-950 dark:text-indigo-200';
+        feedbackBox.textContent = `Answer: ${pz.options[pz.correct]}. ${pz.explanation}`;
+      };
+    }
+
+    // =========================================================================
+    // INTERACTIVE LABS (10 BESPOKE MULTIMEDIA SIMULATORS)
+    // =========================================================================
+    function mountLab(id) {
+      cleanupActiveLab();
+      const mount = document.getElementById('lab-mount');
+      mount.innerHTML = '';
+
+      const builders = {
+        euclid: buildEuclidLab,
+        nine_chapters: buildNineChaptersLab,
+        alkhwarizmi: buildAlKhwarizmiLab,
+        descartes: buildDescartesLab,
+        newton: buildNewtonLab,
+        euler: buildEulerLab,
+        gauss: buildGaussLab,
+        cantor: buildCantorLab,
+        godel: buildGodelLab,
+        turing: buildTuringLab
+      };
+      if (builders[id]) builders[id](mount);
+    }
+
+    // --- LAB 1: EUCLID PROP 1 ---
+    function buildEuclidLab(mount) {
+      mount.innerHTML = `
+        <div class="grid grid-cols-3 gap-3">
+          <div class="p-3.5 rounded-2xl bg-[#faf8f4] dark:bg-[#0e121b] border border-stone-200/80 dark:border-slate-800 text-center">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400">Base AB</div>
+            <div id="euc-ab" class="font-mono-math text-xl font-bold tabular-nums mt-0.5">3.00</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#faf8f4] dark:bg-[#0e121b] border border-stone-200/80 dark:border-slate-800 text-center">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Side AC</div>
+            <div id="euc-ac" class="font-mono-math text-xl font-bold tabular-nums text-indigo-700 dark:text-indigo-300 mt-0.5">3.00</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#faf8f4] dark:bg-[#0e121b] border border-stone-200/80 dark:border-slate-800 text-center">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">Side BC</div>
+            <div id="euc-bc" class="font-mono-math text-xl font-bold tabular-nums text-teal-700 dark:text-teal-300 mt-0.5">3.00</div>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-[#faf8f4] dark:bg-[#090c12] border border-stone-200/90 dark:border-slate-800 overflow-hidden math-grid-bg">
+          <svg id="euc-svg" class="w-full h-auto block canvas-stage" viewBox="0 0 600 340">
+            <polygon id="euc-tri" fill="rgba(46,75,230,0.12)"/>
+            <circle id="euc-ca" fill="none" stroke="#2e4be6" stroke-width="1.8" stroke-dasharray="5 4"/>
+            <circle id="euc-cb" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="5 4"/>
+            <line id="euc-lac" stroke="#2e4be6" stroke-width="2.8" stroke-linecap="round"/>
+            <line id="euc-lbc" stroke="#0d9488" stroke-width="2.8" stroke-linecap="round"/>
+            <line id="euc-lab" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <circle id="euc-pc" r="6" fill="#2e4be6"/>
+            <text id="euc-tc" font-size="14" font-weight="600" text-anchor="middle" fill="currentColor">C (60°)</text>
+            <circle id="euc-pa" r="9.5" fill="#2e4be6" stroke="#ffffff" stroke-width="2.5" class="cursor-grab"/>
+            <text id="euc-ta" font-size="14" font-weight="600" text-anchor="middle" fill="currentColor">A</text>
+            <circle id="euc-pb" r="9.5" fill="#0d9488" stroke="#ffffff" stroke-width="2.5" class="cursor-grab"/>
+            <text id="euc-tb" font-size="14" font-weight="600" text-anchor="middle" fill="currentColor">B</text>
+          </svg>
+        </div>
+        <div class="flex flex-wrap gap-2" id="euc-steps">
+          <button type="button" data-step="1" class="euc-btn px-3.5 py-2 text-xs font-semibold rounded-xl border transition-all">1. Base AB</button>
+          <button type="button" data-step="2" class="euc-btn px-3.5 py-2 text-xs font-semibold rounded-xl border transition-all">2. Circle at A</button>
+          <button type="button" data-step="3" class="euc-btn px-3.5 py-2 text-xs font-semibold rounded-xl border transition-all">3. Circle at B</button>
+          <button type="button" data-step="4" class="euc-btn px-3.5 py-2 text-xs font-semibold rounded-xl border transition-all">4. Triangle ABC</button>
+        </div>
+        <div id="euc-note" class="p-4 rounded-2xl bg-[#faf8f4] dark:bg-[#0e121b] border border-stone-200/80 dark:border-slate-800 text-xs sm:text-sm text-stone-700 dark:text-slate-300 leading-relaxed"></div>
+      `;
+
+      const svg = mount.querySelector('#euc-svg');
+      const st = { ax: 240, ay: 205, bx: 360, by: 205, step: 4 };
+      let drag = null;
+      const notes = {
+        1: 'Given: Start with any finite segment AB. Drag A or B to resize or tilt it.',
+        2: 'Postulate 3: Draw the blue circle centered at A with radius AB. Every point on it is distance AB from A.',
+        3: 'Postulate 3: Draw the teal circle centered at B with radius BA. Mark their intersection C.',
+        4: 'Postulate 1 + Common Notion 1: Connect C to A and B. Since AC = AB (blue radii) and BC = AB (teal radii), AC = BC = AB.'
+      };
+
+      function render() {
+        const dx = st.bx - st.ax, dy = st.by - st.ay;
+        const r = Math.hypot(dx, dy);
+        const mx = (st.ax + st.bx) / 2, my = (st.ay + st.by) / 2;
+        const h = Math.sqrt(3) / 2;
+        const cx = mx + dy * h, cy = my - dx * h;
+
+        const set = (sel, attrs) => {
+          const el = mount.querySelector(sel);
+          Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+        };
+        set('#euc-pa', { cx: st.ax, cy: st.ay });
+        set('#euc-pb', { cx: st.bx, cy: st.by });
+        set('#euc-pc', { cx, cy });
+        set('#euc-ta', { x: st.ax - 18, y: st.ay + 22 });
+        set('#euc-tb', { x: st.bx + 18, y: st.by + 22 });
+        set('#euc-tc', { x: cx, y: cy - 16 });
+        set('#euc-lab', { x1: st.ax, y1: st.ay, x2: st.bx, y2: st.by });
+        set('#euc-lac', { x1: st.ax, y1: st.ay, x2: cx, y2: cy });
+        set('#euc-lbc', { x1: st.bx, y1: st.by, x2: cx, y2: cy });
+        set('#euc-ca', { cx: st.ax, cy: st.ay, r });
+        set('#euc-cb', { cx: st.bx, cy: st.by, r });
+        set('#euc-tri', { points: `${st.ax},${st.ay} ${st.bx},${st.by} ${cx},${cy}` });
+
+        const s = st.step;
+        mount.querySelector('#euc-ca').style.display = s >= 2 ? '' : 'none';
+        mount.querySelector('#euc-cb').style.display = s >= 3 ? '' : 'none';
+        mount.querySelector('#euc-pc').style.display = s >= 3 ? '' : 'none';
+        mount.querySelector('#euc-tc').style.display = s >= 3 ? '' : 'none';
+        mount.querySelector('#euc-tc').textContent = s >= 4 ? 'C (60°)' : 'C';
+        mount.querySelector('#euc-lac').style.display = s >= 4 ? '' : 'none';
+        mount.querySelector('#euc-lbc').style.display = s >= 4 ? '' : 'none';
+        mount.querySelector('#euc-tri').style.display = s >= 4 ? '' : 'none';
+
+        const u = (r / 40).toFixed(2);
+        mount.querySelector('#euc-ab').textContent = u;
+        mount.querySelector('#euc-ac').textContent = s >= 4 ? u : '—';
+        mount.querySelector('#euc-bc').textContent = s >= 4 ? u : '—';
+        mount.querySelector('#euc-note').textContent = notes[s];
+
+        mount.querySelectorAll('.euc-btn').forEach(b => {
+          const active = Number(b.dataset.step) === s;
+          b.className = active
+            ? 'euc-btn px-3.5 py-2 text-xs font-semibold rounded-xl bg-indigo-600 text-white border border-indigo-600 shadow-xs transition-all'
+            : 'euc-btn px-3.5 py-2 text-xs font-semibold rounded-xl border border-stone-200 bg-[#faf8f4] hover:bg-stone-200/60 dark:bg-[#0e121b] dark:border-slate-700 dark:hover:bg-slate-800 transition-all';
+        });
+      }
+
+      const toSvg = e => {
+        const rect = svg.getBoundingClientRect();
+        return { x: ((e.clientX - rect.left) / rect.width) * 600, y: ((e.clientY - rect.top) / rect.height) * 340 };
+      };
+      mount.querySelector('#euc-pa').addEventListener('pointerdown', e => { drag = 'a'; svg.setPointerCapture(e.pointerId); });
+      mount.querySelector('#euc-pb').addEventListener('pointerdown', e => { drag = 'b'; svg.setPointerCapture(e.pointerId); });
+      svg.addEventListener('pointermove', e => {
+        if (!drag) return;
+        const p = toSvg(e);
+        const nx = Math.max(110, Math.min(490, p.x));
+        const ny = Math.max(120, Math.min(255, p.y));
+        const ox = drag === 'a' ? st.bx : st.ax, oy = drag === 'a' ? st.by : st.ay;
+        const d = Math.hypot(nx - ox, ny - oy);
+        if (d < 45 || d > 175) return;
+        if (drag === 'a') { st.ax = nx; st.ay = ny; } else { st.bx = nx; st.by = ny; }
+        render();
+      });
+      svg.addEventListener('pointerup', () => { drag = null; });
+      svg.addEventListener('pointercancel', () => { drag = null; });
+      mount.querySelectorAll('.euc-btn').forEach(b => b.addEventListener('click', () => { st.step = Number(b.dataset.step); render(); }));
+      render();
+    }
+
+    // --- LAB 2: NINE CHAPTERS MATRIX ELIMINATION ---
+    function buildNineChaptersLab(mount) {
+      const presets = [
+        { name: 'Grain Yield (3x + 2y = 29, 2x + 3y = 26)', a: 3, b: 2, c: 29, d: 2, e: 3, f: 26 },
+        { name: 'Silk & Hemp (4x + 3y = 29, 2x + 5y = 25)', a: 4, b: 3, c: 29, d: 2, e: 5, f: 25 },
+        { name: 'Negative Rod Test (3x − 2y = 4, 2x + 3y = 11)', a: 3, b: -2, c: 4, d: 2, e: 3, f: 11 }
+      ];
+      let pIdx = 0;
+      let step = 0;
+
+      mount.innerHTML = `
+        <div class="flex flex-wrap gap-2" id="nc-presets"></div>
+        <div id="nc-board" class="p-5 sm:p-6 rounded-2xl bg-[#faf8f4] dark:bg-[#090c12] border border-stone-200/90 dark:border-slate-800 space-y-4"></div>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex gap-2">
+            <button id="nc-prev" type="button" class="px-4 py-2 text-xs font-semibold rounded-xl border border-stone-200 bg-white dark:bg-[#0e121b] dark:border-slate-700 hover:bg-stone-100 dark:hover:bg-slate-800 disabled:opacity-40">Previous Step</button>
+            <button id="nc-next" type="button" class="px-4 py-2 text-xs font-semibold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40 shadow-xs">Next Step &rarr;</button>
+          </div>
+          <span id="nc-step-lbl" class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400"></span>
+        </div>
+      `;
+
+      const rodBadge = val => {
+        const isNeg = val < 0;
+        const cls = isNeg
+          ? 'bg-stone-900 text-stone-100 dark:bg-slate-200 dark:text-slate-900 shadow-xs'
+          : val === 0
+            ? 'bg-stone-200/80 text-stone-500 dark:bg-slate-800 dark:text-slate-400'
+            : 'bg-rose-700 text-white shadow-xs';
+        return `<div class="px-3 py-3 rounded-2xl font-mono-math font-bold text-lg text-center ${cls}">${val}<div class="text-[10px] font-sans font-medium opacity-80 mt-0.5">${val === 0 ? 'zero' : isNeg ? 'black (−)' : 'red (+)'}</div></div>`;
+      };
+
+      function render() {
+        const p = presets[pIdx];
+        const m1 = p.d, m2 = p.a;
+        const r1 = [p.a, p.b, p.c];
+        const r2 = [p.d, p.e, p.f];
+        const r1s = [p.a * m1, p.b * m1, p.c * m1];
+        const r2s = [p.d * m2, p.e * m2, p.f * m2];
+        const r2elim = [0, r2s[1] - r1s[1], r2s[2] - r1s[2]];
+        const y = r2elim[2] / r2elim[1];
+        const x = (p.c - p.b * y) / p.a;
+
+        const stages = [
+          { title: 'Step 1: Place coefficients on the counting board', desc: 'Red bamboo rods represent positive numbers; black rods represent negative numbers.', rows: [r1, r2] },
+          { title: `Step 2: Scale Row 1 by ${m1} and Row 2 by ${m2}`, desc: 'Cross-multiplying matches the x-column cleanly without introducing fractions.', rows: [r1s, r2s] },
+          { title: 'Step 3: Subtract Row 1 from Row 2 to zero out x', desc: `Now Row 2 says ${r2elim[1]}y = ${r2elim[2]}, so y = ${y.toFixed(2).replace(/\.00$/, '')}.`, rows: [r1s, r2elim] },
+          { title: 'Step 4: Back-substitute to solve for x', desc: `Plug y = ${y.toFixed(2).replace(/\.00$/, '')} into ${p.a}x + (${p.b})y = ${p.c} → x = ${x.toFixed(2).replace(/\.00$/, '')}, y = ${y.toFixed(2).replace(/\.00$/, '')}.`, rows: [[1, 0, Number(x.toFixed(2))], [0, 1, Number(y.toFixed(2))]] }
+        ];
+
+        const cur = stages[step];
+        mount.querySelector('#nc-board').innerHTML = `
+          <div class="font-editorial text-lg font-bold">${cur.title}</div>
+          <p class="text-xs sm:text-sm text-stone-600 dark:text-slate-300">${cur.desc}</p>
+          <div class="grid grid-cols-3 gap-2.5 max-w-md mx-auto pt-2">
+            <div class="text-center text-[11px] font-bold uppercase tracking-wider text-stone-500">x coeff</div>
+            <div class="text-center text-[11px] font-bold uppercase tracking-wider text-stone-500">y coeff</div>
+            <div class="text-center text-[11px] font-bold uppercase tracking-wider text-stone-500">Total</div>
+            ${cur.rows[0].map(rodBadge).join('')}
+            ${cur.rows[1].map(rodBadge).join('')}
+          </div>
+        `;
+        mount.querySelector('#nc-step-lbl').textContent = `Stage ${step + 1} of ${stages.length}`;
+        mount.querySelector('#nc-prev').disabled = step === 0;
+        mount.querySelector('#nc-next').disabled = step === stages.length - 1;
+
+        const presEl = mount.querySelector('#nc-presets');
+        presEl.innerHTML = '';
+        presets.forEach((pr, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = idx === pIdx
+            ? 'px-3.5 py-2 text-xs font-semibold rounded-xl bg-indigo-600 text-white shadow-xs'
+            : 'px-3.5 py-2 text-xs font-semibold rounded-xl border border-stone-200 bg-[#faf8f4] dark:bg-[#0e121b] dark:border-slate-700 hover:bg-stone-200/60 dark:hover:bg-slate-800';
+          btn.textContent = pr.name;
+          btn.addEventListener('click', () => { pIdx = idx; step = 0; render(); });
+          presEl.appendChild(btn);
+        });
+      }
+
+      mount.querySelector('#nc-prev').addEventListener('click', () => { if (step > 0) { step--; render(); } });
+      mount.querySelector('#nc-next').addEventListener('click', () => { if (step < 3) { step++; render(); } });
+      render();
+    }
+
+    // --- LAB 3: AL-KHWARIZMI COMPLETING THE SQUARE ---
+    function buildAlKhwarizmiLab(mount) {
+      mount.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-[#faf8f4] dark:bg-[#0e121b] border border-stone-200/80 dark:border-slate-800 space-y-2.5">
+            <div class="flex justify-between text-xs font-semibold">
+              <label for="ak-b">Coefficient b (in x² + bx = c)</label>
+              <span id="ak-b-val" class="font-mono-math text-indigo-600 dark:text-indigo-400">10</span>
+            </div>
+            <input id="ak-b" type="range" min="2" max="16" step="2" value="10" class="w-full">
+          </div>
+          <div class="p-4 rounded-2xl bg-[#faf8f4] dark:bg-[#0e121b] border border-stone-200/80 dark:border-slate-800 space-y-2.5">
+            <div class="flex justify-between text-xs font-semibold">
+              <label for="ak-c">Constant c (total initial area)</label>
+              <span id="ak-c-val" class="font-mono-math text-teal-600 dark:text-teal-400">39</span>
+            </div>
+            <input id="ak-c" type="range" min="5" max="90" step="1" value="39" class="w-full">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+          <div class="p-5 rounded-2xl bg-[#faf8f4] dark:bg-[#090c12] border border-stone-200/90 dark:border-slate-800 flex justify-center math-grid-bg">
+            <svg id="ak-svg" class="w-full max-w-[300px] h-auto" viewBox="0 0 280 280"></svg>
+          </div>
+          <div id="ak-readout" class="p-5 rounded-2xl bg-[#faf8f4] dark:bg-[#0e121b] border border-stone-200/80 dark:border-slate-800 space-y-3 text-sm leading-relaxed"></div>
+        </div>
+      `;
+
+      const inB = mount.querySelector('#ak-b');
+      const inC = mount.querySelector('#ak-c');
+
+      function render() {
+        const b = Number(inB.value);
+        const c = Number(inC.value);
+        const half = b / 2;
+        const corner = half * half;
+        const total = c + corner;
+        const side = Math.sqrt(total);
+        const x = side - half;
+
+        mount.querySelector('#ak-b-val').textContent = b;
+        mount.querySelector('#ak-c-val').textContent = c;
+
+        const maxPx = 220;
+        const xPx = Math.max(60, Math.min(165, (x / side) * maxPx));
+        const hPx = maxPx - xPx;
+        const ox = 30, oy = 30;
+
+        mount.querySelector('#ak-svg').innerHTML = `
+          <rect x="${ox}" y="${oy}" width="${xPx}" height="${xPx}" rx="8" fill="rgba(46,75,230,0.18)" stroke="#2e4be6" stroke-width="2"/>
+          <text x="${ox + xPx/2}" y="${oy + xPx/2 + 5}" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">x²</text>
+
+          <rect x="${ox + xPx + 4}" y="${oy}" width="${hPx - 4}" height="${xPx}" rx="8" fill="rgba(13,148,136,0.18)" stroke="#0d9488" stroke-width="2"/>
+          <text x="${ox + xPx + hPx/2 + 2}" y="${oy + xPx/2 + 5}" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">${half}x</text>
+
+          <rect x="${ox}" y="${oy + xPx + 4}" width="${xPx}" height="${hPx - 4}" rx="8" fill="rgba(13,148,136,0.18)" stroke="#0d9488" stroke-width="2"/>
+          <text x="${ox + xPx/2}" y="${oy + xPx + hPx/2 + 6}" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">${half}x</text>
+
+          <rect x="${ox + xPx + 4}" y="${oy + xPx + 4}" width="${hPx - 4}" height="${hPx - 4}" rx="8" fill="rgba(217,119,6,0.26)" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="${ox + xPx + hPx/2 + 2}" y="${oy + xPx + hPx/2 + 6}" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">+${corner}</text>
+
+          <text x="${ox + maxPx/2}" y="${oy - 10}" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">Total Side = x + ${half} = ${side.toFixed(2)}</text>
+        `;
+
+        mount.querySelector('#ak-readout').innerHTML = `
+          <div class="font-mono-math text-lg font-bold text-indigo-700 dark:text-indigo-300">x² + ${b}x = ${c}</div>
+          <div>1. Split <strong>${b}x</strong> into two teal strips of width <strong>${half}</strong>.</div>
+          <div>2. Drop in the gold corner square: <strong>${half}² = ${corner}</strong>.</div>
+          <div>3. Completed square: <strong>(x + ${half})² = ${c} + ${corner} = ${total}</strong>.</div>
+          <div class="pt-1 font-mono-math text-base font-bold text-teal-700 dark:text-teal-400">Positive root: x = √${total} − ${half} = ${x.toFixed(3)}</div>
+        `;
+      }
+
+      inB.addEventListener('input', render);
+      inC.addEventListener('input', render);
+      render();
+    }
+
+    // --- LAB 4: DESCARTES ANALYTIC GEOMETRY ---
+    function buildDescartesLab(mount) {
+      mount.innerHTML = `
+        <div class="flex flex-wrap gap-2" id="desc-modes">
+          <button type="button" data-mode="parabola" class="desc-btn px-3.5 py-2 text-xs font-semibold rounded-xl transition-all">Parabola: y = a·x² + b</button>
+          <button type="button" data-mode="circle" class="desc-btn px-3.5 py-2 text-xs font-semibold rounded-xl transition-all">Circle: x² + y² = r²</button>
+          <button type="button" data-mode="cubic" class="desc-btn px-3.5 py-2 text-xs font-semibold rounded-xl transition-all">Cubic: y = a·x³ − b·x</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-3.5 rounded-2xl bg-[#faf8f4] dark:bg-[#0e121b] border border-stone-200/80 dark:border-slate-800 space-y-2">
+            <div class="flex justify-between text-xs font-semibold"><label for="desc-a" id="desc-a-lbl">a</label><span id="desc-a-val" class="font-mono-math">0.5</span></div>
+            <input id="desc-a" type="range" min="-2" max="2" step="0.1" value="0.5" class="w-full">
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#faf8f4] dark:bg-[#0e121b] border border-stone-200/80 dark:border-slate-800 space-y-2">
+            <div class="flex justify-between text-xs font-semibold"><label for="desc-b" id="desc-b-lbl">b</label><span id="desc-b-val" class="font-mono-math">-1.5</span></div>
+            <input id="desc-b" type="range" min="-3" max="3" step="0.2" value="-1.5" class="w-full">
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#faf8f4] dark:bg-[#0e121b] border border-stone-200/80 dark:border-slate-800 space-y-2">
+            <div class="flex justify-between text-xs font-semibold"><label for="desc-t">Trace Point</label><span id="desc-pt-val" class="font-mono-math text-teal-600 dark:text-teal-400">(1.0, -1.0)</span></div>
+            <input id="desc-t" type="range" min="-4" max="4" step="0.1" value="1.5" class="w-full">
+          </div>
+        </div>
+        <div class="rounded-2xl bg-[#faf8f4] dark:bg-[#090c12] border border-stone-200/90 dark:border-slate-800 overflow-hidden">
+          <canvas id="desc-canvas" width="640" height="320" class="w-full h-auto block"></canvas>
+        </div>
+      `;
+
+      let mode = 'parabola';
+      const inA = mount.querySelector('#desc-a');
+      const inB = mount.querySelector('#desc-b');
+      const inT = mount.querySelector('#desc-t');
+      const canvas = mount.querySelector('#desc-canvas');
+      const ctx = canvas.getContext('2d');
+
+      function render() {
+        const a = Number(inA.value);
+        const b = Number(inB.value);
+        const t = Number(inT.value);
+
+        mount.querySelector('#desc-a-lbl').textContent = mode === 'circle' ? 'Radius r' : 'Parameter a';
+        mount.querySelector('#desc-b-lbl').textContent = mode === 'circle' ? 'Center Shift h' : 'Parameter b';
+        const rVal = Math.max(0.5, Math.abs(a) * 1.8 + 0.5);
+        mount.querySelector('#desc-a-val').textContent = mode === 'circle' ? rVal.toFixed(1) : a.toFixed(1);
+        mount.querySelector('#desc-b-val').textContent = b.toFixed(1);
+
+        mount.querySelectorAll('.desc-btn').forEach(btn => {
+          const active = btn.dataset.mode === mode;
+          btn.className = active
+            ? 'desc-btn px-3.5 py-2 text-xs font-semibold rounded-xl bg-indigo-600 text-white shadow-xs transition-all'
+            : 'desc-btn px-3.5 py-2 text-xs font-semibold rounded-xl border border-stone-200 bg-[#faf8f4] dark:bg-[#0e121b] dark:border-slate-700 hover:bg-stone-200/60 dark:hover:bg-slate-800 transition-all';
+        });
+
+        const W = canvas.width, H = canvas.height;
+        const cx = W / 2, cy = H / 2, sc = 42;
+        ctx.clearRect(0, 0, W, H);
+
+        ctx.strokeStyle = state.dark ? 'rgba(148,163,184,0.12)' : 'rgba(120,113,108,0.15)';
+        ctx.lineWidth = 1;
+        for (let gx = -7; gx <= 7; gx++) {
+          ctx.beginPath(); ctx.moveTo(cx + gx * sc, 0); ctx.lineTo(cx + gx * sc, H); ctx.stroke();
+        }
+        for (let gy = -4; gy <= 4; gy++) {
+          ctx.beginPath(); ctx.moveTo(0, cy - gy * sc); ctx.lineTo(W, cy - gy * sc); ctx.stroke();
+        }
+        ctx.strokeStyle = state.dark ? '#64748b' : '#78716c';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(W, cy); ctx.moveTo(cx, 0); ctx.lineTo(cx, H); ctx.stroke();
+
+        ctx.strokeStyle = state.dark ? '#818cf8' : '#2e4be6';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        if (mode === 'circle') {
+          ctx.arc(cx + b * sc, cy, rVal * sc, 0, Math.PI * 2);
+        } else {
+          let started = false;
+          for (let px = 0; px <= W; px += 3) {
+            const x = (px - cx) / sc;
+            const y = mode === 'parabola' ? a * x * x + b : a * x * x * x - b * x;
+            const py = cy - y * sc;
+            if (py > -100 && py < H + 100) {
+              if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+            } else {
+              started = false;
+            }
+          }
+        }
+        ctx.stroke();
+
+        let pxVal = t, pyVal = 0;
+        if (mode === 'circle') {
+          const ang = (t / 4) * Math.PI;
+          pxVal = b + rVal * Math.cos(ang);
+          pyVal = rVal * Math.sin(ang);
+        } else if (mode === 'parabola') {
+          pyVal = a * t * t + b;
+        } else {
+          pyVal = a * t * t * t - b * t;
+        }
+        const sx = cx + pxVal * sc, sy = cy - pyVal * sc;
+
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = '#0d9488';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(sx, cy); ctx.lineTo(sx, sy); ctx.lineTo(cx, sy);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = '#0d9488';
+        ctx.beginPath(); ctx.arc(sx, sy, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.2; ctx.stroke();
+
+        mount.querySelector('#desc-pt-val').textContent = `(${pxVal.toFixed(2)}, ${pyVal.toFixed(2)})`;
+      }
+
+      mount.querySelectorAll('.desc-btn').forEach(btn => btn.addEventListener('click', () => { mode = btn.dataset.mode; render(); }));
+      [inA, inB, inT].forEach(el => el.addEventListener('input', render));
+      render();
+    }
+
+    // --- LAB 5: NEWTON ORBITAL GRAVITY SIMULATOR ---
+    function buildNewtonLab(mount) {
+      mount.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+          <div class="p-4 rounded-2xl bg-[#faf8f4] dark:bg-[#0e121b] border border-stone-200/80 dark:border-slate-800 space-y-2">
+            <div class="flex justify-between text-xs font-semibold">
+              <label for="newt-v0">Launch Speed v₀ (1.00 = circular)</label>
+              <span id="newt-v0-val" class="font-mono-math text-indigo-600 dark:text-indigo-400">1.00×</span>
+            </div>
+            <input id="newt-v0" type="range" min="0.55" max="1.50" step="0.05" value="1.00" class="w-full">
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="newt-toggle" type="button" class="px-4 py-2 text-xs font-semibold rounded-xl bg-indigo-600 text-white shadow-xs">Pause</button>
+            <button id="newt-launch" type="button" class="px-4 py-2 text-xs font-semibold rounded-xl border border-stone-200 bg-[#faf8f4] dark:bg-[#0e121b] dark:border-slate-700 hover:bg-stone-200/60 dark:hover:bg-slate-800">Relaunch</button>
+            <span id="newt-regime" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-amber-50 text-amber-800 border border-amber-200/70 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-900">Circular Orbit</span>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-[#060913] border border-slate-800 overflow-hidden shadow-inner">
+          <canvas id="newt-canvas" width="640" height="330" class="w-full h-auto block"></canvas>
+        </div>
+      `;
+
+      const canvas = mount.querySelector('#newt-canvas');
+      const ctx = canvas.getContext('2d');
+      const inV = mount.querySelector('#newt-v0');
+      const btnToggle = mount.querySelector('#newt-toggle');
+      const regimeEl = mount.querySelector('#newt-regime');
+
+      const stars = Array.from({ length: 48 }, (_, i) => ({
+        x: ((i * 137) % 640),
+        y: ((i * 89) % 330),
+        r: (i % 3 === 0 ? 1.4 : 0.8),
+        a: 0.25 + (i % 5) * 0.1
+      }));
+
+      const GM = 140000;
+      const r0 = 110;
+      const vCirc = Math.sqrt(GM / r0);
+      let sat = { x: 0, y: -r0, vx: vCirc, vy: 0 };
+      let trail = [];
+      let running = true;
+      let rafId = 0;
+
+      function resetOrbit() {
+        const mult = Number(inV.value);
+        mount.querySelector('#newt-v0-val').textContent = mult.toFixed(2) + '×';
+        sat = { x: 0, y: -r0, vx: vCirc * mult, vy: 0 };
+        trail = [{ x: sat.x, y: sat.y }];
+        let label = 'Elliptical Orbit';
+        if (mult < 0.72) label = 'Sub-orbital Crash';
+        else if (Math.abs(mult - 1.0) < 0.04) label = 'Circular Orbit';
+        else if (mult >= 1.41) label = 'Escape Trajectory (≥ √2)';
+        regimeEl.textContent = label;
+      }
+
+      function stepPhysics() {
+        const dt = 0.06;
+        for (let k = 0; k < 4; k++) {
+          const r2 = sat.x * sat.x + sat.y * sat.y;
+          const r = Math.sqrt(r2);
+          if (r < 22 || r > 420) return;
+          const ax = -GM * sat.x / (r2 * r);
+          const ay = -GM * sat.y / (r2 * r);
+          sat.vx += ax * dt;
+          sat.vy += ay * dt;
+          sat.x += sat.vx * dt;
+          sat.y += sat.vy * dt;
+        }
+        trail.push({ x: sat.x, y: sat.y });
+        if (trail.length > 260) trail.shift();
+      }
+
+      function draw() {
+        const W = canvas.width, H = canvas.height, cx = W / 2, cy = H / 2;
+        ctx.fillStyle = '#060913';
+        ctx.fillRect(0, 0, W, H);
+
+        // Starfield
+        stars.forEach(s => {
+          ctx.fillStyle = `rgba(226,232,240,${s.a})`;
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+        });
+
+        ctx.strokeStyle = 'rgba(148,163,184,0.16)';
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.arc(cx, cy, r0, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (trail.length > 1) {
+          ctx.strokeStyle = '#818cf8';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          trail.forEach((p, i) => i === 0 ? ctx.moveTo(cx + p.x, cy + p.y) : ctx.lineTo(cx + p.x, cy + p.y));
+          ctx.stroke();
+        }
+
+        // Sun glow
+        const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, 38);
+        grad.addColorStop(0, '#fde68a');
+        grad.addColorStop(0.45, '#f59e0b');
+        grad.addColorStop(1, 'rgba(245,158,11,0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath(); ctx.arc(cx, cy, 38, 0, Math.PI * 2); ctx.fill();
+
+        const sx = cx + sat.x, sy = cy + sat.y;
+        const r = Math.hypot(sat.x, sat.y) || 1;
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + sat.vx * 0.9, sy + sat.vy * 0.9); ctx.stroke();
+
+        ctx.strokeStyle = '#fb7185';
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx - (sat.x / r) * 28, sy - (sat.y / r) * 28); ctx.stroke();
+
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath(); ctx.arc(sx, sy, 6.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.stroke();
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '12px Inter, sans-serif';
+        ctx.fillText('Green = Velocity vector · Rose = Gravity pull (1/r²)', 16, H - 14);
+      }
+
+      function loop() {
+        if (running) stepPhysics();
+        draw();
+        rafId = requestAnimationFrame(loop);
+      }
+
+      inV.addEventListener('input', resetOrbit);
+      mount.querySelector('#newt-launch').addEventListener('click', resetOrbit);
+      btnToggle.addEventListener('click', () => {
+        running = !running;
+        btnToggle.textContent = running ? 'Pause' : 'Play';
+      });
+
+      resetOrbit();
+      rafId = requestAnimationFrame(loop);
+      activeCleanup = () => cancelAnimationFrame(rafId);
+    }
+
+    // --- LAB 6: EULER COMPLEX UNIT CIRCLE ---
+    function buildEulerLab(mount) {
+      mount.innerHTML = `
+        <div class="p-4 rounded-2xl bg-[#faf8f4] dark:bg-[#0e121b] border border-stone-200/80 dark:border-slate-800 space-y-3">
+          <div class="flex justify-between text-xs font-semibold">
+            <label for="eul-theta">Angle θ (radians)</label>
+            <span id="eul-theta-val" class="font-mono-math text-indigo-600 dark:text-indigo-400">π (3.14 rad)</span>
+          </div>
+          <input id="eul-theta" type="range" min="0" max="6.283" step="0.02" value="3.14159" class="w-full">
+          <div class="flex flex-wrap gap-2 pt-0.5">
+            <button type="button" data-ang="0" class="eul-snap px-3 py-1.5 text-xs font-semibold rounded-xl border border-stone-200 bg-white dark:bg-[#121722] dark:border-slate-700 hover:bg-stone-100 dark:hover:bg-slate-800">θ = 0</button>
+            <button type="button" data-ang="1.5708" class="eul-snap px-3 py-1.5 text-xs font-semibold rounded-xl border border-stone-200 bg-white dark:bg-[#121722] dark:border-slate-700 hover:bg-stone-100 dark:hover:bg-slate-800">θ = π/2</button>
+            <button type="button" data-ang="3.1416" class="eul-snap px-3 py-1.5 text-xs font-semibold rounded-xl bg-indigo-600 text-white shadow-xs">θ = π (Euler’s Identity!)</button>
+            <button type="button" data-ang="4.7124" class="eul-snap px-3 py-1.5 text-xs font-semibold rounded-xl border border-stone-200 bg-white dark:bg-[#121722] dark:border-slate-700 hover:bg-stone-100 dark:hover:bg-slate-800">θ = 3π/2</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+          <div class="p-5 rounded-2xl bg-[#faf8f4] dark:bg-[#090c12] border border-stone-200/90 dark:border-slate-800 flex justify-center math-grid-bg">
+            <canvas id="eul-canvas" width="290" height="290" class="max-w-full h-auto"></canvas>
+          </div>
+          <div id="eul-readout" class="p-5 rounded-2xl bg-[#faf8f4] dark:bg-[#0e121b] border border-stone-200/80 dark:border-slate-800 space-y-3 text-sm"></div>
+        </div>
+      `;
+
+      const slider = mount.querySelector('#eul-theta');
+      const canvas = mount.querySelector('#eul-canvas');
+      const ctx = canvas.getContext('2d');
+
+      function render() {
+        const th = Number(slider.value);
+        const c = Math.cos(th), s = Math.sin(th);
+        const isPi = Math.abs(th - Math.PI) < 0.04;
+        mount.querySelector('#eul-theta-val').textContent = `${(th / Math.PI).toFixed(2)}π (${th.toFixed(2)} rad)`;
+
+        const W = canvas.width, H = canvas.height, cx = W / 2, cy = H / 2, R = 102;
+        ctx.clearRect(0, 0, W, H);
+
+        ctx.strokeStyle = state.dark ? '#475569' : '#a8a29e';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(20, cy); ctx.lineTo(W - 20, cy); ctx.moveTo(cx, 20); ctx.lineTo(cx, H - 20); ctx.stroke();
+
+        ctx.strokeStyle = state.dark ? '#64748b' : '#cbd5e1';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+
+        ctx.strokeStyle = '#d97706';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(cx, cy, 32, 0, -th, true); ctx.stroke();
+
+        const px = cx + c * R, py = cy - s * R;
+        ctx.strokeStyle = '#2e4be6'; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, cy); ctx.stroke();
+        ctx.strokeStyle = '#0d9488'; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(px, cy); ctx.lineTo(px, py); ctx.stroke();
+        ctx.strokeStyle = state.dark ? '#e2e8f0' : '#1c1917'; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+
+        ctx.fillStyle = isPi ? '#d97706' : '#2e4be6';
+        ctx.beginPath(); ctx.arc(px, py, 7.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
+
+        ctx.fillStyle = state.dark ? '#cbd5e1' : '#57534e';
+        ctx.font = '600 12px Inter, sans-serif';
+        ctx.fillText('Re', W - 26, cy - 8);
+        ctx.fillText('Im', cx + 8, 22);
+
+        mount.querySelector('#eul-readout').innerHTML = `
+          <div class="font-mono-math text-lg font-bold">e<sup>i·${th.toFixed(2)}</sup> = ${c.toFixed(3)} ${s >= 0 ? '+' : '−'} ${Math.abs(s).toFixed(3)}i</div>
+          <div class="text-indigo-700 dark:text-indigo-300">Real part (cos θ): <strong class="font-mono-math">${c.toFixed(3)}</strong></div>
+          <div class="text-teal-700 dark:text-teal-300">Imaginary part (sin θ): <strong class="font-mono-math">${s.toFixed(3)}</strong></div>
+          <div class="text-xs text-stone-500 dark:text-slate-400">Magnitude |e<sup>iθ</sup>| = √(cos²θ + sin²θ) = <strong>1.000</strong></div>
+          ${isPi ? '<div class="p-3 rounded-xl bg-amber-100/90 dark:bg-amber-950/60 border border-amber-300/80 dark:border-amber-800 text-amber-900 dark:text-amber-200 font-mono-math font-bold text-center text-base">e<sup>iπ</sup> + 1 = 0</div>' : ''}
+        `;
+      }
+
+      slider.addEventListener('input', render);
+      mount.querySelectorAll('.eul-snap').forEach(b => b.addEventListener('click', () => { slider.value = b.dataset.ang; render(); }));
+      render();
+    }
+
+    // --- LAB 7: GAUSS MODULAR CLOCK ---
+    function buildGaussLab(mount) {
+      mount.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-4 rounded-2xl bg-[#faf8f4] dark:bg-[#0e121b] border border-stone-200/80 dark:border-slate-800 space-y-2">
+            <div class="flex justify-between text-xs font-semibold"><label for="g-mod">Modulus n (clock size)</label><span id="g-mod-val" class="font-mono-math text-indigo-600 dark:text-indigo-400">13</span></div>
+            <input id="g-mod" type="range" min="5" max="23" step="1" value="13" class="w-full">
+          </div>
+          <div class="p-4 rounded-2xl bg-[#faf8f4] dark:bg-[#0e121b] border border-stone-200/80 dark:border-slate-800 space-y-2">
+            <div class="flex justify-between text-xs font-semibold"><label for="g-base">Base a (powers aᵏ mod n)</label><span id="g-base-val" class="font-mono-math text-teal-600 dark:text-teal-400">2</span></div>
+            <input id="g-base" type="range" min="2" max="12" step="1" value="2" class="w-full">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+          <div class="p-5 rounded-2xl bg-[#faf8f4] dark:bg-[#090c12] border border-stone-200/90 dark:border-slate-800 flex justify-center math-grid-bg">
+            <canvas id="g-canvas" width="290" height="290" class="max-w-full h-auto"></canvas>
+          </div>
+          <div id="g-readout" class="p-5 rounded-2xl bg-[#faf8f4] dark:bg-[#0e121b] border border-stone-200/80 dark:border-slate-800 space-y-3 text-sm leading-relaxed"></div>
+        </div>
+      `;
+
+      const inN = mount.querySelector('#g-mod');
+      const inA = mount.querySelector('#g-base');
+      const canvas = mount.querySelector('#g-canvas');
+      const ctx = canvas.getContext('2d');
+
+      function render() {
+        const n = Number(inN.value);
+        const a = Number(inA.value);
+        mount.querySelector('#g-mod-val').textContent = n;
+        mount.querySelector('#g-base-val').textContent = a;
+
+        const orbit = [];
+        const seen = new Set();
+        let cur = a % n;
+        while (!seen.has(cur) && orbit.length < n) {
+          seen.add(cur);
+          orbit.push(cur);
+          cur = (cur * a) % n;
+        }
+
+        const qr = new Set();
+        for (let k = 1; k < n; k++) qr.add((k * k) % n);
+
+        const W = canvas.width, H = canvas.height, cx = W / 2, cy = H / 2, R = 108;
+        ctx.clearRect(0, 0, W, H);
+
+        ctx.strokeStyle = state.dark ? '#334155' : '#d6d3d1';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+
+        const pos = k => {
+          const ang = (k / n) * Math.PI * 2 - Math.PI / 2;
+          return { x: cx + R * Math.cos(ang), y: cy + R * Math.sin(ang) };
+        };
+
+        ctx.strokeStyle = state.dark ? '#818cf8' : '#2e4be6';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        orbit.forEach((v, idx) => {
+          const p = pos(v);
+          if (idx === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+        });
+        if (orbit.length > 1) {
+          const p0 = pos(orbit[0]);
+          ctx.lineTo(p0.x, p0.y);
+        }
+        ctx.stroke();
+
+        for (let k = 0; k < n; k++) {
+          const p = pos(k);
+          const inOrb = seen.has(k);
+          ctx.fillStyle = inOrb ? '#2e4be6' : (state.dark ? '#1e293b' : '#e7e5e4');
+          ctx.beginPath(); ctx.arc(p.x, p.y, inOrb ? 9.5 : 6.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = inOrb ? '#ffffff' : (state.dark ? '#cbd5e1' : '#57534e');
+          ctx.font = 'bold 10px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(k), p.x, p.y);
+        }
+
+        const isPrimitive = orbit.length === n - 1;
+        mount.querySelector('#g-readout').innerHTML = `
+          <div class="font-editorial text-lg font-bold">Power Orbit of ${a} (mod ${n})</div>
+          <div class="font-mono-math text-xs break-all text-indigo-700 dark:text-indigo-300 bg-white dark:bg-[#121722] p-2.5 rounded-xl border border-stone-200/80 dark:border-slate-800">${orbit.join(' → ')}</div>
+          <div>Cycle length (order): <strong>${orbit.length}</strong> ${isPrimitive ? '<span class="ml-1.5 px-2.5 py-0.5 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Primitive Root!</span>' : ''}</div>
+          <div class="text-xs text-stone-600 dark:text-slate-300">Quadratic residues (perfect squares mod ${n}): <span class="font-mono-math font-semibold">${Array.from(qr).sort((x, y) => x - y).join(', ')}</span></div>
+        `;
+      }
+
+      inN.addEventListener('input', render);
+      inA.addEventListener('input', render);
+      render();
+    }
+
+    // --- LAB 8: CANTOR DIAGONALIZATION ---
+    function buildCantorLab(mount) {
+      const grid = [
+        [3, 1, 4, 1, 5, 9],
+        [7, 7, 2, 0, 8, 1],
+        [2, 5, 3, 8, 4, 6],
+        [9, 0, 1, 3, 2, 7],
+        [4, 8, 6, 2, 5, 0],
+        [1, 3, 9, 4, 7, 3]
+      ];
+
+      mount.innerHTML = `
+        <div class="p-5 rounded-2xl bg-[#faf8f4] dark:bg-[#090c12] border border-stone-200/90 dark:border-slate-800 overflow-x-auto">
+          <div id="can-rows" class="space-y-2 min-w-[340px]"></div>
+        </div>
+        <div id="can-anti" class="p-5 rounded-2xl bg-gradient-to-r from-indigo-50 to-sky-50/70 dark:from-indigo-950/50 dark:to-slate-900 border border-indigo-200/80 dark:border-indigo-900 flex flex-wrap items-center justify-between gap-3"></div>
+      `;
+
+      function flip(d) { return d === 3 ? 7 : 3; }
+
+      function render() {
+        const rowsEl = mount.querySelector('#can-rows');
+        rowsEl.innerHTML = '';
+        grid.forEach((row, r) => {
+          const line = document.createElement('div');
+          line.className = 'flex items-center gap-2';
+          const lbl = document.createElement('span');
+          lbl.className = 'font-mono-math text-xs font-bold w-14 text-stone-500 dark:text-slate-400';
+          lbl.textContent = `r${r + 1} = 0.`;
+          line.appendChild(lbl);
+
+          row.forEach((digit, c) => {
+            const isDiag = r === c;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = [
+              'w-9 h-9 rounded-xl font-mono-math font-bold text-sm transition-all active:scale-95',
+              isDiag
+                ? 'bg-indigo-600 text-white ring-2 ring-indigo-300 dark:ring-indigo-500 shadow-xs'
+                : 'bg-white dark:bg-[#121722] border border-stone-200 dark:border-slate-700 hover:border-indigo-400'
+            ].join(' ');
+            btn.textContent = String(digit);
+            btn.title = 'Click to change digit';
+            btn.addEventListener('click', () => {
+              grid[r][c] = (grid[r][c] + 1) % 10;
+              render();
+            });
+            line.appendChild(btn);
+          });
+
+          const dots = document.createElement('span');
+          dots.className = 'font-mono-math text-stone-400';
+          dots.textContent = '...';
+          line.appendChild(dots);
+          rowsEl.appendChild(line);
+        });
+
+        const diag = grid.map((row, i) => row[i]);
+        const anti = diag.map(flip);
+        mount.querySelector('#can-anti').innerHTML = `
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-widest text-indigo-700 dark:text-indigo-300">Cantor’s Escaped Number D (3→7, else→3)</div>
+            <div class="font-mono-math text-2xl font-bold mt-1">D = 0.${anti.join('')}...</div>
+          </div>
+          <div class="text-xs text-indigo-950 dark:text-indigo-200 max-w-xs leading-relaxed">
+            Click any highlighted diagonal digit above—<strong>D</strong> immediately mutates so it can <em>never</em> match any row r₁…r₆!
+          </div>
+        `;
+      }
+      render();
+    }
+
+    // --- LAB 9: GÖDEL NUMBERING ENCODER ---
+    function buildGodelLab(mount) {
+      const ALPHABET = { '~': 1, 'v': 2, '>': 3, 'E': 4, '=': 5, '0': 6, 'S': 7, '(': 8, ')': 9, 'x': 11 };
+      const PRIMES = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29];
+
+      mount.innerHTML = `
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-f="0=0" class="god-pre px-3.5 py-2 text-xs font-semibold rounded-xl border border-stone-200 bg-[#faf8f4] dark:bg-[#0e121b] dark:border-slate-700 hover:bg-stone-200/60 dark:hover:bg-slate-800">0=0</button>
+          <button type="button" data-f="S0=S0" class="god-pre px-3.5 py-2 text-xs font-semibold rounded-xl border border-stone-200 bg-[#faf8f4] dark:bg-[#0e121b] dark:border-slate-700 hover:bg-stone-200/60 dark:hover:bg-slate-800">S0=S0 (1=1)</button>
+          <button type="button" data-f="~0=S0" class="god-pre px-3.5 py-2 text-xs font-semibold rounded-xl border border-stone-200 bg-[#faf8f4] dark:bg-[#0e121b] dark:border-slate-700 hover:bg-stone-200/60 dark:hover:bg-slate-800">~0=S0 (0≠1)</button>
+          <button type="button" data-f="Ex(x=0)" class="god-pre px-3.5 py-2 text-xs font-semibold rounded-xl border border-stone-200 bg-[#faf8f4] dark:bg-[#0e121b] dark:border-slate-700 hover:bg-stone-200/60 dark:hover:bg-slate-800">Ex(x=0)</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <input id="god-in" type="text" maxlength="8" value="0=0"
+            class="px-4 py-2.5 rounded-xl border border-stone-300 dark:border-slate-700 bg-white dark:bg-[#0e121b] font-mono-math text-sm font-bold w-48 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <div class="text-xs text-stone-500 dark:text-slate-400">Allowed symbols: <span class="font-mono-math font-semibold">~ v &gt; E = 0 S ( ) x</span></div>
+        </div>
+        <div id="god-factors" class="flex flex-wrap gap-2.5"></div>
+        <div id="god-total" class="p-4 rounded-2xl bg-[#faf8f4] dark:bg-[#090c12] border border-stone-200/90 dark:border-slate-800 font-mono-math text-xs sm:text-sm break-all"></div>
+      `;
+
+      const inp = mount.querySelector('#god-in');
+
+      function render() {
+        const raw = inp.value.split('').filter(ch => ALPHABET[ch] !== undefined).slice(0, 8);
+        const factorsEl = mount.querySelector('#god-factors');
+        factorsEl.innerHTML = '';
+
+        if (raw.length === 0) {
+          mount.querySelector('#god-total').textContent = 'Enter valid symbols (e.g., 0=0 or ~0=S0) to compute its Gödel number.';
+          return;
+        }
+
+        let big = 1n;
+        raw.forEach((ch, idx) => {
+          const code = ALPHABET[ch];
+          const p = PRIMES[idx];
+          big *= BigInt(p) ** BigInt(code);
+          const card = document.createElement('div');
+          card.className = 'px-3.5 py-2.5 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800 text-center min-w-[66px]';
+          card.innerHTML = `
+            <div class="font-mono-math font-bold text-base">${ch}</div>
+            <div class="text-[10px] text-stone-500 dark:text-slate-400">code ${code}</div>
+            <div class="font-mono-math text-xs font-bold text-indigo-700 dark:text-indigo-300 mt-1">${p}<sup>${code}</sup></div>
+          `;
+          factorsEl.appendChild(card);
+        });
+
+        const str = big.toString();
+        mount.querySelector('#god-total').innerHTML = `
+          <div class="text-xs font-sans font-semibold text-stone-500 dark:text-slate-400 mb-1">Unique Gödel Number (${str.length} digits):</div>
+          <div class="font-bold text-indigo-700 dark:text-indigo-300 text-base">${str}</div>
+        `;
+      }
+
+      inp.addEventListener('input', render);
+      mount.querySelectorAll('.god-pre').forEach(b => b.addEventListener('click', () => { inp.value = b.dataset.f; render(); }));
+      render();
+    }
+
+    // --- LAB 10: TURING MACHINE TAPE SIMULATOR ---
+    function buildTuringLab(mount) {
+      const PROGRAMS = {
+        inc: {
+          name: 'Binary +1 (1011 → 1100)',
+          tape: ['_', '1', '0', '1', '1', '_', '_'],
+          head: 1,
+          start: 'RIGHT',
+          rules: {
+            'RIGHT,0': ['0', 1, 'RIGHT'],
+            'RIGHT,1': ['1', 1, 'RIGHT'],
+            'RIGHT,_': ['_', -1, 'ADD'],
+            'ADD,1': ['0', -1, 'ADD'],
+            'ADD,0': ['1', 0, 'HALT'],
+            'ADD,_': ['1', 0, 'HALT']
+          }
+        },
+        invert: {
+          name: 'Bit Flipper (10101 → 01010)',
+          tape: ['_', '1', '0', '1', '0', '1', '_'],
+          head: 1,
+          start: 'FLIP',
+          rules: {
+            'FLIP,0': ['1', 1, 'FLIP'],
+            'FLIP,1': ['0', 1, 'FLIP'],
+            'FLIP,_': ['_', 0, 'HALT']
+          }
+        }
+      };
+
+      let progKey = 'inc';
+      let tape = [];
+      let head = 1;
+      let curState = 'RIGHT';
+      let steps = 0;
+      let timer = null;
+
+      mount.innerHTML = `
+        <div class="flex flex-wrap gap-2" id="tm-progs"></div>
+        <div class="p-5 rounded-2xl bg-[#faf8f4] dark:bg-[#090c12] border border-stone-200/90 dark:border-slate-800 space-y-4 overflow-x-auto">
+          <div id="tm-tape" class="flex items-center justify-center gap-2 min-w-[320px]"></div>
+          <div id="tm-status" class="text-center text-xs sm:text-sm font-mono-math font-semibold text-stone-700 dark:text-slate-300"></div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="tm-step" type="button" class="px-4 py-2 text-xs font-semibold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 shadow-xs">Step</button>
+          <button id="tm-run" type="button" class="px-4 py-2 text-xs font-semibold rounded-xl bg-teal-600 text-white hover:bg-teal-700 shadow-xs">Auto-Run</button>
+          <button id="tm-reset" type="button" class="px-4 py-2 text-xs font-semibold rounded-xl border border-stone-200 bg-[#faf8f4] dark:bg-[#0e121b] dark:border-slate-700 hover:bg-stone-200/60 dark:hover:bg-slate-800">Reset</button>
+        </div>
+      `;
+
+      function stopTimer() {
+        if (timer) { clearInterval(timer); timer = null; }
+        const btn = mount.querySelector('#tm-run');
+        if (btn) btn.textContent = 'Auto-Run';
+      }
+
+      function reset() {
+        stopTimer();
+        const p = PROGRAMS[progKey];
+        tape = [...p.tape];
+        head = p.head;
+        curState = p.start;
+        steps = 0;
+        render();
+      }
+
+      function stepOnce() {
+        if (curState === 'HALT') { stopTimer(); return; }
+        const p = PROGRAMS[progKey];
+        const sym = tape[head] || '_';
+        const rule = p.rules[`${curState},${sym}`];
+        if (!rule) { curState = 'HALT'; stopTimer(); render(); return; }
+        tape[head] = rule[0];
+        head += rule[1];
+        if (head < 0) { tape.unshift('_'); head = 0; }
+        if (head >= tape.length) tape.push('_');
+        curState = rule[2];
+        steps++;
+        if (curState === 'HALT') stopTimer();
+        render();
+      }
+
+      function render() {
+        const progsEl = mount.querySelector('#tm-progs');
+        progsEl.innerHTML = '';
+        Object.entries(PROGRAMS).forEach(([k, v]) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = k === progKey
+            ? 'px-3.5 py-2 text-xs font-semibold rounded-xl bg-indigo-600 text-white shadow-xs'
+            : 'px-3.5 py-2 text-xs font-semibold rounded-xl border border-stone-200 bg-[#faf8f4] dark:bg-[#0e121b] dark:border-slate-700 hover:bg-stone-200/60 dark:hover:bg-slate-800';
+          b.textContent = v.name;
+          b.addEventListener('click', () => { progKey = k; reset(); });
+          progsEl.appendChild(b);
+        });
+
+        const tapeEl = mount.querySelector('#tm-tape');
+        tapeEl.innerHTML = tape.map((cell, idx) => {
+          const isHead = idx === head;
+          return `
+            <div class="flex flex-col items-center gap-1">
+              <div class="text-[10px] font-bold ${isHead ? 'text-indigo-600 dark:text-indigo-400' : 'opacity-0'}">▼</div>
+              <div class="w-11 h-11 rounded-2xl font-mono-math font-bold text-base flex items-center justify-center transition-all ${
+                isHead
+                  ? 'bg-indigo-600 text-white shadow-md scale-105 ring-2 ring-indigo-300 dark:ring-indigo-500'
+                  : 'bg-white dark:bg-[#121722] border border-stone-200 dark:border-slate-700'
+              }">${cell}</div>
+            </div>
+          `;
+        }).join('');
+
+        mount.querySelector('#tm-status').textContent =
+          `State: ${curState}  ·  Head Index: ${head}  ·  Steps: ${steps}` + (curState === 'HALT' ? '  (HALTED ✓)' : '');
+      }
+
+      mount.querySelector('#tm-step').addEventListener('click', stepOnce);
+      mount.querySelector('#tm-reset').addEventListener('click', reset);
+      mount.querySelector('#tm-run').addEventListener('click', () => {
+        if (timer) { stopTimer(); return; }
+        if (curState === 'HALT') reset();
+        mount.querySelector('#tm-run').textContent = 'Stop';
+        timer = setInterval(stepOnce, 420);
+      });
+
+      activeCleanup = stopTimer;
+      reset();
+    }
+
+    // =========================================================================
+    // GLOBAL UI EVENT BINDINGS
+    // =========================================================================
+    function openMobileSidebar() {
+      document.getElementById('sidebar').classList.remove('-translate-x-full');
+      document.getElementById('mobile-backdrop').classList.remove('hidden');
+    }
+    function closeMobileSidebar() {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('mobile-backdrop').classList.add('hidden');
+    }
+
+    document.getElementById('btn-mobile-menu').addEventListener('click', openMobileSidebar);
+    document.getElementById('btn-close-sidebar').addEventListener('click', closeMobileSidebar);
+    document.getElementById('mobile-backdrop').addEventListener('click', closeMobileSidebar);
+
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      state.dark = !state.dark;
+      applyTheme();
+      saveState();
+      if (['descartes', 'euler', 'gauss'].includes(LESSONS[state.lessonIndex].id)) {
+        mountLab(LESSONS[state.lessonIndex].id);
+      }
+    });
+
+    document.getElementById('btn-map-modal').addEventListener('click', () => {
+      renderMapModal();
+      const modal = document.getElementById('map-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+    document.getElementById('btn-close-map').addEventListener('click', () => {
+      const modal = document.getElementById('map-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+    document.getElementById('map-modal').addEventListener('click', e => {
+      if (e.target.id === 'map-modal') {
+        e.currentTarget.classList.add('hidden');
+        e.currentTarget.classList.remove('flex');
+      }
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+    });
+
+    document.getElementById('btn-prev-lesson').addEventListener('click', () => {
+      if (state.lessonIndex > 0) selectLesson(state.lessonIndex - 1);
+    });
+    document.getElementById('btn-next-lesson').addEventListener('click', () => {
+      if (state.lessonIndex < LESSONS.length - 1) selectLesson(state.lessonIndex + 1);
+    });
+
+    document.getElementById('btn-reset-progress').addEventListener('click', () => {
+      state.solved = {};
+      saveState();
+      renderLesson();
+      renderSidebar();
+    });
+
+    applyTheme();
+    renderSidebar();
+    renderLesson();
+  </script>
+</body>
+</html>
