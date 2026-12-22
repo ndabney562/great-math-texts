@@ -16,6 +16,10 @@
 
 ---
 
+## In plain English
+
+Explore ten famous mathematics books through pictures you can move and play with, right in your browser.
+
 ## The 10 Treatises & Interactive Labs
 
 Every text pairs historical context, key theorems, worked insights, and a conceptual bridge to the next breakthrough with a **live interactive canvas lab**:
