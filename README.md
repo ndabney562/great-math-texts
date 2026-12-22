@@ -16,6 +16,8 @@
 
 ---
 
+<img src="docs/screenshot.png" width="100%" alt="The studio open on Euclid's first proposition">
+
 ## In plain English
 
 Explore ten famous mathematics books through pictures you can move and play with, right in your browser.
@@ -45,7 +47,7 @@ Most math history sites give you wall-of-text biographies. **Great Mathematical 
 
 - **Visual-first proofs:** Drag compass radii, shift quadratic side lengths, launch planetary orbits, rotate complex phases, and step a Turing machine head directly in the browser.
 - **Historical continuity:** Every treatise ends with an explicit conceptual bridge explaining *why* the next mathematician had to invent the next tool.
-- **Zero friction:** Single-file static web app with PWA `manifest.json` support—instant load on desktop, iPad, or phone with zero build step and zero external backend.
+- **Zero friction:** Single-file static web app—instant load on desktop, iPad, or phone with zero build step and zero external backend.
 
 ---
 
@@ -54,7 +56,6 @@ Most math history sites give you wall-of-text biographies. **Great Mathematical 
 ```text
 great-math-texts/
 ├── index.html                   # Complete interactive studio + all 10 Canvas/SVG labs
-├── manifest.json                # Installable web app metadata
 ├── assets/
 │   ├── hero-dark.svg            # Adaptive dark-mode README banner
 │   └── hero-light.svg           # Adaptive light-mode README banner
